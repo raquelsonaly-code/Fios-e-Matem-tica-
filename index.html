@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f68"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css"><title>Fios & Matemática</title>
+</head>
+<body>
+<header class="topbar"><div class="brand-mark">✿</div><div><h1>Fios & Matemática</h1><p>Laboratório de crochê hiperbólico</p></div><span class="version">3D · Protótipo 1.1</span></header>
+<main>
+<section class="intro"><span class="eyebrow">ATELIÊ MATEMÁTICO</span><h2>Uma superfície feita de números e fios.</h2><p>Altere os parâmetros e explore uma representação tridimensional inspirada no crescimento do crochê hiperbólico.</p></section>
+<section class="layout">
+<aside class="panel controls">
+<h3>Configurações</h3>
+<label for="initial">Pontos iniciais <output id="initialOut">12</output></label><input id="initial" type="range" min="6" max="30" value="12">
+<label for="increase">Aumento por carreira <output id="increaseOut">25%</output></label><input id="increase" type="range" min="5" max="80" step="5" value="25">
+<label for="rows">Quantidade de carreiras <output id="rowsOut">8</output></label><input id="rows" type="range" min="3" max="16" value="8">
+<label for="color">Cor do fio</label><select id="color"><option value="#2878a8">Azul oceano</option><option value="#3b806c">Verde folha</option><option value="#a85f8d">Rosa amora</option><option value="#bd8750">Caramelo</option><option value="#795eaa">Lilás</option></select>
+<button id="reset" class="secondary">Restaurar valores</button>
+<div class="tip"><b>Como explorar:</b> arraste a peça para girar. Use a roda do mouse ou pinça no celular para aproximar e afastar.</div>
+</aside>
+<section class="panel stage">
+<div class="stage-head"><div><span class="eyebrow">MODELO TRIDIMENSIONAL</span><h3>Superfície hiperbólica</h3></div><span class="live">● Atualização ao vivo</span></div>
+<div id="scene" role="img" aria-label="Modelo tridimensional interativo de superfície hiperbólica croche­tada"><div id="loading">Preparando o modelo 3D…</div></div>
+<div class="metrics"><div><strong id="lastCount">—</strong><span>Pontos na última carreira</span></div><div><strong id="totalCount">—</strong><span>Total estimado</span></div><div><strong id="growth">—</strong><span>Crescimento acumulado</span></div></div>
+<p class="hint">Modelo geométrico ilustrativo. A superfície representa visualmente o efeito de aumentos sucessivos; não é uma reconstrução exata de uma métrica hiperbólica.</p>
+</section></section>
+<section class="panel math">
+<span class="eyebrow">MATEMÁTICA POR TRÁS DOS FIOS</span><h3>Lei de crescimento</h3>
+<p>O número de pontos é estimado por um modelo multiplicativo, com arredondamento em cada carreira:</p>
+<div class="formula">P<sub>n</sub> ≈ P<sub>0</sub> · (1 + r)<sup>n</sup></div>
+<p class="hint">P₀: pontos iniciais · r: taxa de aumento · n: carreira</p>
+<div class="table-wrap"><table><thead><tr><th>Carreira</th><th>Pontos</th><th>Aumento</th></tr></thead><tbody id="tableRows"></tbody></table></div>
+<div class="tip"><b>Investigue:</b> compare taxas de crescimento. Como a quantidade de pontos influencia as ondulações e a abertura da superfície?</div>
+</section>
+<section class="panel recipe"><div class="stage-head"><div><span class="eyebrow">DO CÁLCULO À PRÁTICA</span><h3>Resumo da receita</h3></div><button id="print" class="secondary">Imprimir</button></div><p id="recipeText"></p><p class="hint">Na peça real, a distribuição dos aumentos deve ser adaptada ao fio, à agulha e à tensão do ponto. Faça uma amostra antes de confeccionar.</p></section>
+</main><footer>Fios & Matemática · Aprender, criar e crochetar.</footer>
+<script type="module" src="app.js"></script>
+</body></html>

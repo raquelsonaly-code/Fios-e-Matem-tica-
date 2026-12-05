@@ -1,0 +1,10 @@
+{
+  "name": "Fios & Matemática",
+  "short_name": "Fios & Mat.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fa",
+  "theme_color": "#173f68",
+  "description": "Laboratório de crochê e geometria hiperbólica",
+  "icons": []
+}

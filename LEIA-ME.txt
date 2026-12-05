@@ -1,0 +1,18 @@
+FIOS & MATEMÁTICA — PROTÓTIPO 3D 1.1
+
+Este protótipo adiciona uma visualização tridimensional interativa construída com Three.js.
+- Arraste para girar a superfície.
+- Use a roda do mouse para zoom; em telas touch, arraste para girar.
+- Ajuste pontos iniciais, taxa de aumento, carreiras e cor.
+- Consulte a tabela e imprima o resumo da receita.
+
+COMO PUBLICAR:
+1. Extraia a pasta.
+2. Publique os arquivos em um serviço de hospedagem estática com HTTPS.
+3. Abra o endereço no navegador do celular e escolha instalar/adicionar à tela inicial.
+
+DEPENDÊNCIA:
+O Three.js é carregado de um CDN (jsDelivr), portanto a primeira abertura da visualização 3D requer conexão com a internet. O shell PWA pode ser armazenado em cache; a biblioteca 3D externa ainda não está incluída offline.
+
+OBSERVAÇÃO MATEMÁTICA:
+A malha é uma representação paramétrica ilustrativa de uma superfície ondulada com crescimento radial. É didática, não uma implementação exata da métrica hiperbólica nem uma receita validada para execução física. A receita é uma estimativa e deve ser testada com amostra.
