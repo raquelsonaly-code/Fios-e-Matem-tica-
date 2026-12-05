@@ -16,3 +16,7 @@ O Three.js é carregado de um CDN (jsDelivr), portanto a primeira abertura da vi
 
 OBSERVAÇÃO MATEMÁTICA:
 A malha é uma representação paramétrica ilustrativa de uma superfície ondulada com crescimento radial. É didática, não uma implementação exata da métrica hiperbólica nem uma receita validada para execução física. A receita é uma estimativa e deve ser testada com amostra.
+
+
+VERSÃO 1.2 — VISUALIZAÇÃO DE PONTOS BAIXOS
+O modelo 3D foi atualizado para mostrar uma superfície completa em formato hiperbólico com relevos de pontos baixos organizados em carreiras. Arraste para girar e use pinça/toque ou roda para aproximar. A representação dos pontos é visual/educacional, não uma receita validada para execução sem amostra.
