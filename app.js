@@ -1,106 +1,69 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-
-const $ = id => document.getElementById(id);
-const initial = $("initial"), increase = $("increase"), rows = $("rows"), color = $("color");
-const sceneEl = $("scene");
-const scene = new THREE.Scene();
-scene.background = new THREE.Color("#eaf2f7");
-const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-camera.position.set(0, 3.2, 8.6);
-camera.lookAt(0, 0, 0);
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-sceneEl.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x7a8994, 2.1));
-const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(4, 7, 6); scene.add(key);
-const fill = new THREE.DirectionalLight(0xc4e4ff, 1.0); fill.position.set(-5, 1, -4); scene.add(fill);
-const group = new THREE.Group(); scene.add(group);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshBasicMaterial({ color: 0xe4eef5 }));
-floor.rotation.x = -Math.PI / 2; floor.position.y = -1.55; scene.add(floor);
-
-let drag = false, lastX = 0, lastY = 0, zoom = 1, counts = [], stitchMeshes = [];
-sceneEl.addEventListener("pointerdown", e => { drag = true; lastX = e.clientX; lastY = e.clientY; sceneEl.setPointerCapture(e.pointerId); });
-sceneEl.addEventListener("pointermove", e => { if (!drag) return; group.rotation.y += (e.clientX-lastX)*.008; group.rotation.x += (e.clientY-lastY)*.006; group.rotation.x = Math.max(-.7, Math.min(.7, group.rotation.x)); lastX=e.clientX; lastY=e.clientY; });
-sceneEl.addEventListener("pointerup", () => drag=false);
-sceneEl.addEventListener("pointercancel", () => drag=false);
-sceneEl.addEventListener("wheel", e => { e.preventDefault(); zoom=Math.max(.72,Math.min(1.65,zoom+e.deltaY*.001)); camera.position.set(0,3.2/zoom,8.6/zoom); camera.lookAt(0,0,0); }, { passive:false });
-
-function clearModel(){
-  for(const obj of [...group.children]){ group.remove(obj); if(obj.geometry)obj.geometry.dispose(); if(obj.material){ if(Array.isArray(obj.material))obj.material.forEach(m=>m.dispose()); else obj.material.dispose(); }}
-  stitchMeshes=[];
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import { mergeGeometries } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js';
+const sceneEl=document.querySelector('#scene');
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#eaf3f9');
+const camera=new THREE.PerspectiveCamera(34,1,.1,100); camera.position.set(5.4,5.4,7.8);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.7)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15; sceneEl.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.target.set(0,1.35,0); controls.minDistance=3; controls.maxDistance=15;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8da2b1,2.0)); const key=new THREE.DirectionalLight(0xffffff,2.4); key.position.set(-4,8,6); scene.add(key); const fill=new THREE.DirectionalLight(0xc8e5ff,1.1);fill.position.set(5,3,-5);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.MeshStandardMaterial({color:0xe4eef5,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.18;scene.add(floor);
+let yarnGroup=new THREE.Group();scene.add(yarnGroup);let currentGeometries=[];
+const $=id=>document.getElementById(id);
+function stitchPath(theta,r,z,width,height,phase){
+ // A raised, rounded V-shaped strand: the visible top loops of a single crochet stitch.
+ const pts=[[-.50,0,0],[-.43,.015,.30],[-.28,.035,.78],[0,.045,1],[.28,.035,.78],[.43,.015,.30],[.50,0,0]];
+ const c=Math.cos(theta),s=Math.sin(theta);const tang=[-s,0,c],rad=[c,0,s];
+ const vec=p=>new THREE.Vector3(rad[0]*(r+p[1]*.20)+tang[0]*p[0]*width,z+p[2]*height,rad[2]*(r+p[1]*.20)+tang[2]*p[0]*width);
+ const curve=new THREE.CatmullRomCurve3(pts.map(vec));return new THREE.TubeGeometry(curve,9,.035,6,false);
 }
-function surfacePoint(t,a,extra=0){
-  const radius=.48+1.30*Math.pow(t,1.18);
-  const r=radius+extra;
-  const y=-1.22+2.44*t;
-  return new THREE.Vector3(r*Math.cos(a),y,r*Math.sin(a));
+function makeModel(){
+ while(yarnGroup.children.length){const o=yarnGroup.children.pop();o.geometry?.dispose();o.material?.dispose();}
+ const initial=+$('initial').value,growth=+$('growth').value/100,rows=+$('rows').value,color=$('yarn').value;
+ const yarnMat=new THREE.MeshStandardMaterial({color,roughness:.88,metalness:0});
+ const pieces=[];let count=initial,total=0,table='';
+ // lower neck, then an outward-growing hyperbolic flounce; increases create the ruffled rim.
+ for(let row=0;row<rows;row++){
+   if(row>0) count=Math.max(count,Math.round(count*(1+growth)));
+   total+=count;const flareStart=Math.max(3,Math.floor(rows*.23));
+   const t=Math.max(0,row-flareStart+1);const base=.34+Math.min(row,flareStart)*.018;
+   const radius= row<flareStart ? base : .40+t*(.105+growth*.12);
+   const ruffle=row<flareStart?.012:Math.min(.20,.018+t*.009)*(growth/.18);
+   const z=row*.105;
+   for(let i=0;i<count;i++){
+     const theta=(i/count)*Math.PI*2;
+     const wave=Math.sin(theta*7+row*.23);
+     const rr=radius+ruffle*wave;
+     const zz=z+(row>=flareStart?ruffle*.34*Math.cos(theta*7+row*.23):0);
+     const w=Math.min(.19,(Math.PI*2*rr/count)*.88);
+     const geo=stitchPath(theta,rr,zz,w,.105,0);pieces.push(geo);
+   }
+   table+=`<tr><td>${row+1}</td><td>${count}</td><td>${row?count-Math.round(count/(1+growth)):0}</td></tr>`;
+ }
+ // Merge the individual yarn strands into one draw call for smoother performance on phones.
+ const merged=mergeGeometries(pieces,false);pieces.forEach(g=>g.dispose());
+ if(merged){const mesh=new THREE.Mesh(merged,yarnMat);yarnGroup.add(mesh);}
+ // subtle inner fabric body gives the crochet fabric a continuous silhouette beneath the loops.
+ const bodyMat=new THREE.MeshStandardMaterial({color,roughness:1,side:THREE.DoubleSide});
+ const verts=[],indices=[];let count2=initial;
+ const flareStart=Math.max(3,Math.floor(rows*.23));
+ for(let row=0;row<rows;row++){
+  if(row>0)count2=Math.max(count2,Math.round(count2*(1+growth)));
+  const t=Math.max(0,row-flareStart+1),radius=row<flareStart?.34+row*.018:.40+t*(.105+growth*.12),ruffle=row<flareStart?.008:Math.min(.18,.016+t*.008)*(growth/.18),z=row*.105;
+  for(let i=0;i<=count2;i++){const a=i/count2*Math.PI*2,rr=radius+ruffle*Math.sin(a*7+row*.23);verts.push(Math.cos(a)*rr,z+ (row>=flareStart?ruffle*.34*Math.cos(a*7+row*.23):0),Math.sin(a)*rr);}
+ }
+ // body is deliberately translucent so the individual yarn loops remain the visual focus.
+ const bodyGeo=new THREE.BufferGeometry();bodyGeo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+ const pos=bodyGeo.attributes.position;for(let r=0;r<rows-1;r++){const aCount=(r===0?initial:Math.max(initial,Math.round(initial*Math.pow(1+growth,r))));const bCount=(r+1===0?initial:Math.max(initial,Math.round(initial*Math.pow(1+growth,r+1))));/* surface is a visual backing, omitted where row counts differ */}
+ bodyGeo.computeVertexNormals();
+ // Lightweight backing mesh is omitted to avoid hiding stitch detail.
+ yarnGroup.rotation.y=0; yarnGroup.position.y=-rows*.052;
+ $('lastCount').textContent=count.toLocaleString('pt-BR');$('totalCount').textContent=total.toLocaleString('pt-BR');$('growthTotal').textContent=`${Math.round((count/initial-1)*100)}%`;$('rowsTable').innerHTML=table;
+ $('loading').style.display='none';
 }
-function buildModel(){
-  clearModel();
-  const n=counts.length-1, maxDisplay=150;
-  const baseColor=new THREE.Color(color.value);
-  // Soft fabric-like backing, shaped as a flared hyperbolic surface.
-  const positions=[],indices=[]; const around=160, vertical=Math.max(40,n*8);
-  for(let i=0;i<=vertical;i++){
-    const t=i/vertical;
-    for(let j=0;j<=around;j++){
-      const a=j/around*Math.PI*2, p=surfacePoint(t,a);
-      positions.push(p.x,p.y,p.z);
-    }
-  }
-  for(let i=0;i<vertical;i++)for(let j=0;j<around;j++){
-    const a=i*(around+1)+j,b=a+around+1; indices.push(a,b,a+1,b,b+1,a+1);
-  }
-  const fabricGeo=new THREE.BufferGeometry(); fabricGeo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3)); fabricGeo.setIndex(indices); fabricGeo.computeVertexNormals();
-  const fabricMat=new THREE.MeshStandardMaterial({color:baseColor,roughness:1,side:THREE.DoubleSide});
-  const fabric=new THREE.Mesh(fabricGeo,fabricMat); fabric.material.color.multiplyScalar(.72); group.add(fabric);
-
-  // Each stitch is represented by a raised, rounded yarn loop. Instancing keeps it smooth on phones.
-  const loopGeo=new THREE.TorusGeometry(.047,.014,6,10);
-  const stemGeo=new THREE.CylinderGeometry(.012,.014,.105,6,1);
-  const total=counts.reduce((sum,r)=>sum+Math.min(r.points,maxDisplay),0);
-  const loops=new THREE.InstancedMesh(loopGeo,new THREE.MeshStandardMaterial({color:baseColor,roughness:.88}),total);
-  const stems=new THREE.InstancedMesh(stemGeo,new THREE.MeshStandardMaterial({color:baseColor.clone().multiplyScalar(.82),roughness:.95}),total);
-  const dummy=new THREE.Object3D(); let index=0;
-  counts.forEach((row,rowIndex)=>{
-    const t=(rowIndex+.45)/Math.max(1,n+.5), shown=Math.min(row.points,maxDisplay);
-    const phase=(rowIndex%2)*.5;
-    for(let k=0;k<shown;k++){
-      const a=(k+phase)/shown*Math.PI*2;
-      const p=surfacePoint(t,a,.026);
-      const tangent=new THREE.Vector3(-Math.sin(a),0,Math.cos(a));
-      const normal=new THREE.Vector3(Math.cos(a),0,Math.sin(a));
-      // Loop plane faces outward and slightly upward, like the visible V of a single crochet stitch.
-      dummy.position.copy(p); dummy.position.y+=.015;
-      dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
-      dummy.rotateX(Math.PI/2); dummy.scale.set(1,1.12,1); dummy.updateMatrix(); loops.setMatrixAt(index,dummy.matrix);
-      const stemPos=p.clone().add(new THREE.Vector3(0,-.055,0)); dummy.position.copy(stemPos);
-      dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(Math.cos(a),.12,Math.sin(a)).normalize());
-      dummy.scale.set(1,1,1); dummy.updateMatrix(); stems.setMatrixAt(index,dummy.matrix);
-      index++;
-    }
-  });
-  loops.count=index; stems.count=index; loops.instanceMatrix.needsUpdate=true; stems.instanceMatrix.needsUpdate=true;
-  group.add(loops,stems); stitchMeshes=[loops,stems];
-  group.rotation.set(-.12,.22,0);
-}
-function calc(){
-  const p0=+initial.value, rate=+increase.value/100, n=+rows.value;
-  counts=[]; let total=0,prev=p0;
-  for(let i=0;i<=n;i++){const p=Math.max(1,Math.round(p0*Math.pow(1+rate,i)));counts.push({row:i,points:p,added:i?p-prev:0});total+=p;prev=p;}
-  $("initialOut").textContent=p0; $("increaseOut").textContent=`${Math.round(rate*100)}%`; $("rowsOut").textContent=n;
-  $("lastCount").textContent=counts[n].points.toLocaleString("pt-BR"); $("totalCount").textContent=total.toLocaleString("pt-BR"); $("growth").textContent=`${((counts[n].points/p0-1)*100).toFixed(0)}%`;
-  $("tableRows").innerHTML=counts.map(r=>`<tr><td>${r.row||"Base"}</td><td>${r.points.toLocaleString("pt-BR")}</td><td>${r.row?(r.added>=0?"+":"")+r.added:"—"}</td></tr>`).join("");
-  $("recipeText").textContent=`Inicie com ${p0} pontos baixos. Trabalhe ${n} carreiras, usando como referência um aumento médio de ${Math.round(rate*100)}% por carreira. A estimativa para a carreira ${n} é de ${counts[n].points} pontos. Distribua os aumentos uniformemente ao redor da carreira e ajuste conforme a tensão do seu crochê.`;
-  buildModel();
-}
-function resize(){const w=sceneEl.clientWidth,h=sceneEl.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
-new ResizeObserver(resize).observe(sceneEl); resize();
-function animate(){requestAnimationFrame(animate);renderer.render(scene,camera);} animate();
-[initial,increase,rows,color].forEach(el=>el.addEventListener("input",calc));
-$("reset").addEventListener("click",()=>{initial.value=12;increase.value=25;rows.value=8;color.value="#2878a8";zoom=1;camera.position.set(0,3.2,8.6);camera.lookAt(0,0,0);calc();});
-$("print").addEventListener("click",()=>window.print());
-calc(); $("loading").remove();
+function resize(){const w=sceneEl.clientWidth,h=sceneEl.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize).observe(sceneEl);resize();
+['initial','growth','rows','yarn'].forEach(id=>$(id).addEventListener('input',()=>{ $('initialOut').textContent=$('initial').value;$('growthOut').textContent=$('growth').value+'%';$('rowsOut').textContent=$('rows').value;makeModel();}));
+$('reset').onclick=()=>{camera.position.set(5.4,5.4,7.8);controls.target.set(0,1.35,0);controls.update();};
+$('save').onclick=()=>window.print();
+makeModel();function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

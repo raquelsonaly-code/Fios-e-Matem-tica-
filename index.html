@@ -1,39 +1,23 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f68"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css"><title>Fios & Matemática</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17466c"><meta name="description" content="Laboratório 3D de crochê hiperbólico e matemática.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Fios & Matemática</title>
 </head>
 <body>
-<header class="topbar"><div class="brand-mark">✿</div><div><h1>Fios & Matemática</h1><p>Laboratório de crochê hiperbólico</p></div><span class="version">3D · Protótipo 1.2</span></header>
+<header><div class="brand"><div class="logo">✿</div><div><strong>Fios & Matemática</strong><small>Laboratório de crochê hiperbólico</small></div></div><span class="version">3D · Protótipo 1.3</span></header>
 <main>
-<section class="intro"><span class="eyebrow">ATELIÊ MATEMÁTICO</span><h2>Uma peça de crochê construída com matemática.</h2><p>Altere os parâmetros e explore uma peça tridimensional inspirada no crochê hiperbólico, com carreiras e pontos baixos em relevo.</p></section>
-<section class="layout">
-<aside class="panel controls">
-<h3>Configurações</h3>
-<label for="initial">Pontos iniciais <output id="initialOut">12</output></label><input id="initial" type="range" min="6" max="30" value="12">
-<label for="increase">Aumento por carreira <output id="increaseOut">25%</output></label><input id="increase" type="range" min="5" max="80" step="5" value="25">
-<label for="rows">Quantidade de carreiras <output id="rowsOut">8</output></label><input id="rows" type="range" min="3" max="16" value="8">
-<label for="color">Cor do fio</label><select id="color"><option value="#2878a8">Azul oceano</option><option value="#3b806c">Verde folha</option><option value="#a85f8d">Rosa amora</option><option value="#bd8750">Caramelo</option><option value="#795eaa">Lilás</option></select>
-<button id="reset" class="secondary">Restaurar valores</button>
-<div class="tip"><b>Como explorar:</b> arraste a peça para girar. Use a roda do mouse ou pinça no celular para aproximar e afastar.</div>
-</aside>
-<section class="panel stage">
-<div class="stage-head"><div><span class="eyebrow">MODELO TRIDIMENSIONAL</span><h3>Crochê hiperbólico em pontos baixos</h3></div><span class="live">● Atualização ao vivo</span></div>
-<div id="scene" role="img" aria-label="Modelo tridimensional interativo de superfície hiperbólica croche­tada"><div id="loading">Preparando o modelo 3D…</div></div>
-<div class="metrics"><div><strong id="lastCount">—</strong><span>Pontos na última carreira</span></div><div><strong id="totalCount">—</strong><span>Total estimado</span></div><div><strong id="growth">—</strong><span>Crescimento acumulado</span></div></div>
-<p class="hint">Representação 3D ilustrativa: os relevos simulam pontos baixos em carreiras. A quantidade de pontos é uma estimativa matemática e deve ser testada com fio e agulha reais.</p>
-</section></section>
-<section class="panel math">
-<span class="eyebrow">MATEMÁTICA POR TRÁS DOS FIOS</span><h3>Lei de crescimento</h3>
-<p>O número de pontos é estimado por um modelo multiplicativo, com arredondamento em cada carreira:</p>
-<div class="formula">P<sub>n</sub> ≈ P<sub>0</sub> · (1 + r)<sup>n</sup></div>
-<p class="hint">P₀: pontos iniciais · r: taxa de aumento · n: carreira</p>
-<div class="table-wrap"><table><thead><tr><th>Carreira</th><th>Pontos</th><th>Aumento</th></tr></thead><tbody id="tableRows"></tbody></table></div>
-<div class="tip"><b>Investigue:</b> compare taxas de crescimento. Como a quantidade de pontos influencia as ondulações e a abertura da superfície?</div>
-</section>
-<section class="panel recipe"><div class="stage-head"><div><span class="eyebrow">DO CÁLCULO À PRÁTICA</span><h3>Resumo da receita</h3></div><button id="print" class="secondary">Imprimir</button></div><p id="recipeText"></p><p class="hint">Na peça real, a distribuição dos aumentos deve ser adaptada ao fio, à agulha e à tensão do ponto. Faça uma amostra antes de confeccionar.</p></section>
-</main><footer>Fios & Matemática · Aprender, criar e crochetar.</footer>
+<section class="intro"><span>ATELIÊ MATEMÁTICO</span><h1>Veja o crochê antes de fazê-lo.</h1><p>Modele uma peça hiperbólica com carreiras de pontos baixos, aumentos e fio tridimensional.</p></section>
+<section class="viewer card"><div class="viewer-head"><div><small>MODELO TRIDIMENSIONAL</small><h2>Crochê hiperbólico em pontos baixos</h2></div><span class="live">● Atualização ao vivo</span></div><div id="scene"><div id="loading">Preparando os pontos de crochê…</div></div><div class="hint">Arraste para girar · pinça ou roda para aproximar</div></section>
+<section class="card controls"><h2>Configurações do crochê</h2>
+<label>Pontos iniciais <output id="initialOut">12</output><input id="initial" type="range" min="8" max="24" value="12" step="2"></label>
+<label>Aumento por carreira <output id="growthOut">18%</output><input id="growth" type="range" min="5" max="35" value="18"></label>
+<label>Quantidade de carreiras <output id="rowsOut">22</output><input id="rows" type="range" min="8" max="30" value="22"></label>
+<label>Cor do fio<select id="yarn"><option value="#e6c96d">Amarelo natural</option><option value="#287da7" selected>Azul oceano</option><option value="#d982a5">Rosa</option><option value="#6c9a78">Verde sálvia</option><option value="#d9d0bd">Cru</option><option value="#765b91">Lilás</option></select></label>
+<div class="actions"><button id="reset">Reiniciar visualização</button><button id="save">Imprimir receita</button></div></section>
+<section class="card math"><h2>Matemática do crescimento</h2><p>O aumento do número de pontos por carreira produz a expansão do tecido e suas ondulações.</p><div class="stats"><div><strong id="lastCount">—</strong><small>Pontos na última carreira</small></div><div><strong id="totalCount">—</strong><small>Total estimado de pontos</small></div><div><strong id="growthTotal">—</strong><small>Crescimento acumulado</small></div></div><div class="table-wrap"><table><thead><tr><th>Carreira</th><th>Pontos</th><th>Aumentos</th></tr></thead><tbody id="rowsTable"></tbody></table></div></section>
+</main><footer>Fios & Matemática · Geometria, criatividade e crochê</footer>
 <script type="module" src="app.js"></script>
 </body></html>

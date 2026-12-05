@@ -1,22 +1,13 @@
-FIOS & MATEMÁTICA — PROTÓTIPO 3D 1.1
+FIOS & MATEMÁTICA — PROTÓTIPO 1.3
 
-Este protótipo adiciona uma visualização tridimensional interativa construída com Three.js.
-- Arraste para girar a superfície.
-- Use a roda do mouse para zoom; em telas touch, arraste para girar.
-- Ajuste pontos iniciais, taxa de aumento, carreiras e cor.
-- Consulte a tabela e imprima o resumo da receita.
+Esta versão explora uma construção visual de crochê hiperbólico com fios tubulares em formato de V, organizados em carreiras circulares. O modelo pode ser girado e aproximado, e os controles alteram pontos iniciais, aumento por carreira, número de carreiras e cor.
 
-COMO PUBLICAR:
-1. Extraia a pasta.
-2. Publique os arquivos em um serviço de hospedagem estática com HTTPS.
-3. Abra o endereço no navegador do celular e escolha instalar/adicionar à tela inicial.
+PUBLICAÇÃO
+1. Extraia o ZIP.
+2. Envie os arquivos para a raiz do repositório GitHub, substituindo index.html, app.js, style.css, manifest.webmanifest e sw.js.
+3. Faça commit na branch publicada pelo GitHub Pages.
+4. Abra o site e atualize a página. Se necessário, feche e reabra o navegador para atualizar o cache.
 
-DEPENDÊNCIA:
-O Three.js é carregado de um CDN (jsDelivr), portanto a primeira abertura da visualização 3D requer conexão com a internet. O shell PWA pode ser armazenado em cache; a biblioteca 3D externa ainda não está incluída offline.
-
-OBSERVAÇÃO MATEMÁTICA:
-A malha é uma representação paramétrica ilustrativa de uma superfície ondulada com crescimento radial. É didática, não uma implementação exata da métrica hiperbólica nem uma receita validada para execução física. A receita é uma estimativa e deve ser testada com amostra.
-
-
-VERSÃO 1.2 — VISUALIZAÇÃO DE PONTOS BAIXOS
-O modelo 3D foi atualizado para mostrar uma superfície completa em formato hiperbólico com relevos de pontos baixos organizados em carreiras. Arraste para girar e use pinça/toque ou roda para aproximar. A representação dos pontos é visual/educacional, não uma receita validada para execução sem amostra.
+OBSERVAÇÕES
+- O Three.js é carregado de um CDN; a primeira abertura do modelo 3D exige internet.
+- Este é um protótipo visual/educacional. A geometria das laçadas é uma aproximação gráfica de pontos baixos, não uma simulação física validada de uma peça pronta.
