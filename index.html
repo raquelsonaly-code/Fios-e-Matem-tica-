@@ -5,18 +5,11 @@
 <meta name="theme-color" content="#17466c"><meta name="description" content="Laboratório 3D de crochê hiperbólico e matemática.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 <title>Fios & Matemática</title>
-  <script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-  }
-}
-  </script>
 </head>
 <body>
-<header><div class="brand"><div class="logo">✿</div><div><strong>Fios & Matemática</strong><small>Laboratório de crochê hiperbólico</small></div></div><span class="version">3D · Protótipo 1.3</span></header>
+<header><div class="brand"><div class="logo">✿</div><div><strong>Fios & Matemática</strong><small>Laboratório de crochê hiperbólico</small></div></div><span class="version">3D · Protótipo 1.4</span></header>
 <main>
-<section class="intro"><span>ATELIÊ MATEMÁTICO</span><h1>Veja o crochê antes de fazê-lo.</h1><p>Modele uma peça hiperbólica com carreiras de pontos baixos, aumentos e fio tridimensional.</p></section>
+<section class="intro"><span>ATELIÊ MATEMÁTICO</span><h1>Veja o crochê antes de fazê-lo.</h1><p>Explore uma peça hiperbólica formada por laçadas tridimensionais que representam os pontos baixos.</p></section>
 <section class="viewer card"><div class="viewer-head"><div><small>MODELO TRIDIMENSIONAL</small><h2>Crochê hiperbólico em pontos baixos</h2></div><span class="live">● Atualização ao vivo</span></div><div id="scene"><div id="loading">Preparando os pontos de crochê…</div></div><div class="hint">Arraste para girar · pinça ou roda para aproximar</div></section>
 <section class="card controls"><h2>Configurações do crochê</h2>
 <label>Pontos iniciais <output id="initialOut">12</output><input id="initial" type="range" min="8" max="24" value="12" step="2"></label>
@@ -24,7 +17,7 @@
 <label>Quantidade de carreiras <output id="rowsOut">22</output><input id="rows" type="range" min="8" max="30" value="22"></label>
 <label>Cor do fio<select id="yarn"><option value="#e6c96d">Amarelo natural</option><option value="#287da7" selected>Azul oceano</option><option value="#d982a5">Rosa</option><option value="#6c9a78">Verde sálvia</option><option value="#d9d0bd">Cru</option><option value="#765b91">Lilás</option></select></label>
 <div class="actions"><button id="reset">Reiniciar visualização</button><button id="save">Imprimir receita</button></div></section>
-<section class="card math"><h2>Matemática do crescimento</h2><p>O aumento do número de pontos por carreira produz a expansão do tecido e suas ondulações.</p><div class="stats"><div><strong id="lastCount">—</strong><small>Pontos na última carreira</small></div><div><strong id="totalCount">—</strong><small>Total estimado de pontos</small></div><div><strong id="growthTotal">—</strong><small>Crescimento acumulado</small></div></div><div class="table-wrap"><table><thead><tr><th>Carreira</th><th>Pontos</th><th>Aumentos</th></tr></thead><tbody id="rowsTable"></tbody></table></div></section>
+<section class="card math"><h2>Matemática do crescimento</h2><p>Cada laçada representa um ponto baixo estilizado. O aumento do número de pontos por carreira amplia a circunferência e pode produzir ondulações no tecido.</p><div class="stats"><div><strong id="lastCount">—</strong><small>Pontos na última carreira</small></div><div><strong id="totalCount">—</strong><small>Total estimado de pontos</small></div><div><strong id="growthTotal">—</strong><small>Crescimento acumulado</small></div></div><div class="table-wrap"><table><thead><tr><th>Carreira</th><th>Pontos</th><th>Aumentos</th></tr></thead><tbody id="rowsTable"></tbody></table></div></section>
 </main><footer>Fios & Matemática · Geometria, criatividade e crochê</footer>
 <script type="module" src="app.js"></script>
 </body></html>
