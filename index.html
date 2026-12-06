@@ -1,103 +1,46 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <link rel="stylesheet" href="quadrado.css" />
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#173d35" />
-  <meta name="description" content="Laboratório de crochê tridimensional e matemática." />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="style.css" />
-  <title>Fios & Matemática</title>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d35"><meta name="description" content="Laboratório de crochê tridimensional e matemática.">
+<link rel="manifest" href="manifest.webmanifest"><title>Fios & Matemática</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--g:#173d35;--g2:#28584c;--bg:#f7f5ef;--paper:#fffefa;--ink:#202b27;--muted:#78827c;--line:#e8e7df}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}.topbar{padding:18px max(20px,calc((100vw - 1200px)/2));background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--g)}.brand strong,.brand small{display:block}.brand small{font-size:11px;color:var(--muted)}.layout{max-width:1200px;margin:auto;padding:32px 20px}.eyebrow{font-size:9px;letter-spacing:1.6px;font-weight:700;color:#87948b}.intro h1{font:700 clamp(32px,5vw,52px) 'Playfair Display';margin:8px 0}.intro h1 em{color:var(--g2)}.intro p{color:var(--muted);font-size:14px}.workspace{display:grid;grid-template-columns:290px 1fr;gap:16px;margin-top:24px}.panel,.sq-controls,.sq-stage,.math-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}.panel h2,.sq-head h2,.section-title h2{font:600 23px 'Playfair Display';margin:6px 0 16px}.field-label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin:15px 0 7px}.segment{width:49%;padding:9px;border:0;border-radius:7px;background:#edf0eb;color:var(--g)}.segment.active,.primary,.sq-actions button{background:var(--g);color:white}.segments{background:#edf0eb;padding:4px;border-radius:9px}input[type=range]{width:100%;accent-color:var(--g)}input[type=number],select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:white}input[type=color]{width:42px;height:30px}.primary{width:100%;border:0;border-radius:8px;padding:12px;margin-top:20px;font-weight:700}.microcopy,.sq-note{font-size:10px;line-height:1.5;color:var(--muted)}.viewer-head,.section-title{display:flex;justify-content:space-between;align-items:center}.canvas-wrap{height:370px;border-radius:10px;overflow:hidden;background:#e9e8df;position:relative}.canvas-wrap canvas,.sq3d canvas{width:100%;height:100%;display:block}.view-tools{position:absolute;right:10px;top:10px}.view-tools button{padding:8px;border:1px solid #ddd;border-radius:7px;background:#ffffffdd}.math-section{margin-top:34px}.math-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.math-card h3{font-size:11px;color:var(--muted)}.math-card strong{font:600 22px 'Playfair Display';color:var(--g);overflow-wrap:anywhere}.math-card p{font-size:10px;color:var(--muted)}.formula{display:flex;justify-content:space-between;gap:12px;background:#e9eee7;border-radius:12px;padding:16px;margin-top:10px}.formula strong{color:var(--g)}#squareModule{margin-top:36px}.sq-head p{font-size:12px;color:var(--muted)}.sq-layout{display:grid;grid-template-columns:230px 1fr;gap:12px}.sq-controls label{display:block;font-size:11px;font-weight:700;margin:12px 0 5px}.sq-controls input{width:100%;padding:8px;border:1px solid var(--line);border-radius:7px}.sq-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.sq-actions button{border:0;border-radius:7px;padding:10px;font-size:11px}.sq-actions .secondary{background:#e9eee7;color:var(--g)}.sq-panes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sq-pane{background:#f2f0e9;border-radius:9px;padding:10px;min-width:0}.sq-pane h3{font:600 15px 'Playfair Display'}.sq3d{height:280px;background:#e6e5dc;border-radius:8px;overflow:hidden}#squareChart{width:100%;max-height:300px}.sq-legend{font-size:10px;color:var(--g);display:flex;gap:8px;flex-wrap:wrap}.sq-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.sq-stat{background:#f2f3ed;padding:9px;border-radius:8px}.sq-stat strong{display:block;color:var(--g);font:600 18px 'Playfair Display'}.sq-stat span{font-size:10px;color:var(--muted)}footer{margin-top:35px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+@media(max-width:800px){.layout{padding:24px 13px}.workspace,.sq-layout{grid-template-columns:1fr}.viewer{order:1}.controls{order:2}.sq-panes{grid-template-columns:1fr}.canvas-wrap{height:320px}.math-grid{grid-template-columns:1fr 1fr}.math-card:last-child{grid-column:span 2}.formula,footer{flex-direction:column}}
+@media(max-width:420px){.math-grid{grid-template-columns:1fr}.math-card:last-child{grid-column:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#inicio"><span class="brand-mark">✳</span><span><strong>Fios & Matemática</strong><small>Laboratório de crochê 3D</small></span></a>
-    <span class="version">BETA 2.0</span>
-  </header>
-
-  <main class="layout" id="inicio">
-    <section class="intro">
-      <p class="eyebrow">CRIATIVIDADE • GEOMETRIA • ARTESANATO</p>
-      <h1>Transforme pontos em <em>formas.</em></h1>
-      <p>Construa suas peças de crochê e descubra a matemática que existe em cada carreira.</p>
-    </section>
-
-    <section class="workspace">
-      <aside class="controls panel">
-        <div class="panel-heading"><div><span class="eyebrow">SEU PROJETO</span><h2>Construção</h2></div><span class="step-number">01</span></div>
-        <label class="field-label">Modo de criação</label>
-        <div class="segmented" role="group" aria-label="Modo de criação">
-          <button class="segment active" data-mode="livre">Livre</button>
-          <button class="segment" data-mode="medidas">Por medidas</button>
-        </div>
-
-        <div id="freeFields">
-          <label class="field-label" for="stitches">Pontos por carreira <output id="stitchesOut">18</output></label>
-          <input id="stitches" type="range" min="4" max="48" value="18" />
-          <label class="field-label" for="rows">Quantidade de carreiras <output id="rowsOut">6</output></label>
-          <input id="rows" type="range" min="1" max="20" value="6" />
-        </div>
-        <div id="measureFields" class="hidden">
-          <label class="field-label" for="diameter">Largura desejada (cm)</label>
-          <input id="diameter" type="number" min="5" max="80" value="18" />
-          <label class="field-label" for="gauge">Pontos em 10 cm (amostra)</label>
-          <input id="gauge" type="number" min="4" max="40" value="18" />
-          <label class="field-label" for="measureRows">Carreiras</label>
-          <input id="measureRows" type="number" min="1" max="30" value="6" />
-        </div>
-
-        <label class="field-label" for="stitchType">Tipo de ponto</label>
-        <select id="stitchType">
-          <option value="chain">Correntinha</option>
-          <option value="single" selected>Ponto baixo</option>
-          <option value="half">Meio ponto alto</option>
-          <option value="double">Ponto alto</option>
-        </select>
-
-        <label class="field-label" for="yarnColor">Cor do fio</label>
-        <div class="color-row"><input id="yarnColor" type="color" value="#c77d55" /><span id="colorName">Terracota</span></div>
-        <label class="field-label" for="yarnSize">Espessura do fio <output id="yarnOut">Média</output></label>
-        <input id="yarnSize" type="range" min="1" max="5" value="3" />
-        <button class="primary-button" id="buildBtn">Construir peça <span>↗</span></button>
-        <p class="microcopy">Dica: arraste para girar o modelo e use o gesto de pinça para aproximar no celular.</p>
-      </aside>
-
-      <section class="viewer panel">
-        <div class="viewer-head"><div><span class="eyebrow">VISUALIZAÇÃO INTERATIVA</span><h2>Seu crochê em 3D</h2></div><span class="live-dot">AO VIVO</span></div>
-        <div id="canvasWrap" class="canvas-wrap"><div id="loading" class="loading">Preparando os pontos de crochê…</div><div class="view-tools"><button id="resetView" title="Centralizar visualização">◎</button><button id="topView" title="Vista superior">▦</button></div></div>
-        <div class="viewer-footer"><span>Arraste para girar</span><span>•</span><span>Roda ou pinça para zoom</span></div>
-      </section>
-    </section>
-
-    <section class="math-section">
-      <div class="section-title"><div><span class="eyebrow">MATEMÁTICA PRESENTE NO FAZER</span><h2>O que sua peça nos ensina?</h2></div><span class="math-symbol">∑</span></div>
-      <div class="math-grid">
-        <article class="math-card"><span class="math-icon">#</span><h3>Quantidade de pontos</h3><strong id="totalStitches">108</strong><p>pontos construídos no total</p></article>
-        <article class="math-card"><span class="math-icon">↗</span><h3>Sequência por carreira</h3><strong id="sequence">18, 18, 18, 18, 18, 18</strong><p>regularidade da construção</p></article>
-        <article class="math-card"><span class="math-icon">π</span><h3>Relação com medidas</h3><strong id="estimatedWidth">10,0 cm</strong><p>largura estimada pela amostra</p></article>
-      </div>
-      <div class="formula-box"><div><span class="eyebrow">MODELO MATEMÁTICO</span><h3 id="formulaTitle">Quantidade total de pontos</h3><p id="formulaText">T = pontos por carreira × número de carreiras</p></div><div class="formula-result" id="formulaResult">T = 18 × 6 = 108</div></div>
-    </section>
-<section id="squareModule">
- <div class="sq-head"><div><span class="eyebrow">MÓDULO 01 • PONTOS + GRÁFICO + MATEMÁTICA</span><h2>Quadrado de crochê</h2><p class="sq-sub">Configure as carreiras e acompanhe o gráfico e o modelo 3D lado a lado.</p></div></div>
- <div class="sq-layout"><aside class="sq-controls"><label for="sqRounds">Quantidade de carreiras</label><input id="sqRounds" type="number" min="1" max="8" value="4"><label for="sqCluster">Pontos altos por grupo</label><input id="sqCluster" type="number" min="2" max="5" value="3"><label for="sqChain">Correntinhas nos espaços</label><input id="sqChain" type="number" min="1" max="4" value="2"><label for="sqColor">Cor do fio</label><input id="sqColor" type="color" value="#d8c8a8"><div class="sq-actions"><button id="sqBuild">Atualizar quadrado</button><button class="secondary" id="sqExport">Imprimir gráfico</button></div><p class="sq-note" id="sqRecipeText"></p></aside>
- <div class="sq-stage"><div class="sq-panes"><div class="sq-pane"><h3>Modelo 3D</h3><div id="square3d"></div></div><div class="sq-pane"><h3>Gráfico de símbolos</h3><svg id="squareChart" role="img" aria-label="Gráfico de crochê do quadrado"></svg><div class="sq-legend"><span><b>○</b> corr.</span><span><b>●</b> pbx.</span><span><b>+</b> pb.</span><span><b>T</b> mpa.</span><span><b>Ŧ</b> pa.</span></div></div></div><div class="sq-stats"><div class="sq-stat"><strong id="sqRoundsStat">4</strong><span>carreiras</span></div><div class="sq-stat"><strong id="sqClustersStat">12</strong><span>grupos de pontos altos</span></div><div class="sq-stat"><strong id="sqPointsStat">60</strong><span>símbolos/pontos estimados</span></div></div><p class="sq-note">Gráfico esquemático para estudo: confirme a contagem e as viradas conforme a receita escolhida antes de usar como instrução definitiva de execução.</p></div></div>
+<header class="topbar"><div class="brand"><strong>✳ Fios & Matemática</strong><small>Laboratório de crochê 3D</small></div><b>BETA 2.1</b></header>
+<main class="layout">
+<section class="intro"><span class="eyebrow">CRIATIVIDADE • GEOMETRIA • ARTESANATO</span><h1>Transforme pontos em <em>formas.</em></h1><p>Construa suas peças de crochê e descubra a matemática que existe em cada carreira.</p></section>
+<section class="workspace">
+<aside class="panel controls"><span class="eyebrow">SEU PROJETO</span><h2>Construção</h2>
+<label class="field-label">Modo de criação</label><div class="segments"><button class="segment active" data-mode="livre">Livre</button><button class="segment" data-mode="medidas">Por medidas</button></div>
+<div id="freeFields"><label class="field-label">Pontos por carreira <output id="stitchesOut">18</output></label><input id="stitches" type="range" min="4" max="48" value="18"><label class="field-label">Quantidade de carreiras <output id="rowsOut">6</output></label><input id="rows" type="range" min="1" max="20" value="6"></div>
+<div id="measureFields" hidden><label class="field-label">Largura desejada (cm)</label><input id="diameter" type="number" value="18" min="5" max="80"><label class="field-label">Pontos em 10 cm (amostra)</label><input id="gauge" type="number" value="18" min="4" max="40"><label class="field-label">Carreiras</label><input id="measureRows" type="number" value="6" min="1" max="30"></div>
+<label class="field-label">Tipo de ponto</label><select id="stitchType"><option value="chain">Correntinha</option><option value="single" selected>Ponto baixo</option><option value="half">Meio ponto alto</option><option value="double">Ponto alto</option></select>
+<label class="field-label">Cor do fio</label><input id="yarnColor" type="color" value="#c77d55"><label class="field-label">Espessura do fio</label><input id="yarnSize" type="range" min="1" max="5" value="3"><button class="primary" id="buildBtn">Construir peça ↗</button><p class="microcopy">Arraste para girar e use a pinça para aproximar no celular.</p></aside>
+<section class="panel viewer"><div class="viewer-head"><div><span class="eyebrow">VISUALIZAÇÃO INTERATIVA</span><h2>Seu crochê em 3D</h2></div><b>AO VIVO</b></div><div id="canvasWrap" class="canvas-wrap"><div class="view-tools"><button id="resetView">◎</button><button id="topView">▦</button></div></div></section>
 </section>
-
-    <footer><span>Fios & Matemática</span><span>Aprender, criar e calcular — uma laçada de cada vez.</span></footer>
-  </main>
-  <script type="module" src="quadrado-page.js"></script>
-
-  <script type="module" src="app.js"></script>
-  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));</script>
-</body>
-</html>
+<section class="math-section"><span class="eyebrow">MATEMÁTICA PRESENTE NO FAZER</span><h2 class="section-title">O que sua peça nos ensina?</h2><div class="math-grid"><article class="math-card"><h3>Quantidade de pontos</h3><strong id="totalStitches">108</strong><p>pontos no total</p></article><article class="math-card"><h3>Sequência por carreira</h3><strong id="sequence">18, 18, 18, 18, 18, 18</strong><p>regularidade da construção</p></article><article class="math-card"><h3>Relação com medidas</h3><strong id="estimatedWidth">10,0 cm</strong><p>largura estimada</p></article></div><div class="formula"><div><span class="eyebrow">MODELO MATEMÁTICO</span><p>T = pontos por carreira × número de carreiras</p></div><strong id="formulaResult">T = 18 × 6 = 108</strong></div></section>
+<section id="squareModule"><div class="sq-head"><span class="eyebrow">MÓDULO 01 • GRÁFICO + MODELO 3D</span><h2>Quadrado da vovó (Granny Square)</h2><p>Configure as carreiras e acompanhe o gráfico e o modelo 3D lado a lado.</p></div><div class="sq-layout"><aside class="sq-controls"><label>Quantidade de carreiras</label><input id="sqRounds" type="number" min="1" max="8" value="4"><label>Pontos altos por grupo</label><input id="sqCluster" type="number" min="2" max="5" value="3"><label>Correntinhas nos espaços</label><input id="sqChain" type="number" min="1" max="4" value="2"><label>Cor do fio</label><input id="sqColor" type="color" value="#d8c8a8"><div class="sq-actions"><button id="sqBuild">Atualizar quadrado</button><button class="secondary" id="sqExport">Imprimir gráfico</button></div><p id="sqRecipeText" class="sq-note"></p></aside><div class="sq-stage"><div class="sq-panes"><div class="sq-pane"><h3>Modelo 3D</h3><div id="square3d" class="sq3d"></div></div><div class="sq-pane"><h3>Gráfico de símbolos</h3><svg id="squareChart" role="img" aria-label="Gráfico esquemático de crochê"></svg><div class="sq-legend">○ corr.　 ● pbx.　 + pb.　 T mpa.　 Ŧ pa.</div></div></div><div class="sq-stats"><div class="sq-stat"><strong id="sqRoundsStat">4</strong><span>carreiras</span></div><div class="sq-stat"><strong id="sqClustersStat">12</strong><span>grupos estimados</span></div><div class="sq-stat"><strong id="sqPointsStat">60</strong><span>pontos estimados</span></div></div><p class="sq-note">Representação didática esquemática: confirme contagens, cantos e viradas antes de usar como receita definitiva de execução.</p></div></div></section>
+<footer><b>Fios & Matemática</b><span>Aprender, criar e calcular — uma laçada de cada vez.</span></footer>
+</main>
+<script type="module">
+import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';const $=s=>document.querySelector(s);
+function sceneFor(el,bg){let scene=new THREE.Scene();scene.background=new THREE.Color(bg);let camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,4,7);let renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;el.append(renderer.domElement);let controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;scene.add(new THREE.HemisphereLight(0xfff8e9,0x8b9185,2));let light=new THREE.DirectionalLight(0xfff1dc,3);light.position.set(-3,7,5);scene.add(light);let fill=new THREE.DirectionalLight(0xffffff,1.2);fill.position.set(5,3,-4);scene.add(fill);let resize=()=>{let w=el.clientWidth||320,h=el.clientHeight||280;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};new ResizeObserver(resize).observe(el);resize();(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();return{scene,camera,controls}}
+function tube(parent,pts,r,mat){let c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal');let m=new THREE.Mesh(new THREE.TubeGeometry(c,36,r,8,false),mat);m.castShadow=true;parent.add(m)}
+let main=sceneFor($('#canvasWrap'),'#e9e8df'),mainModel=null,mode='livre';
+function buildMain(){let n,rows;if(mode==='medidas'){n=Math.max(4,Math.min(48,Math.round((+$('#diameter').value||18)*(+$('#gauge').value||18)/10)));rows=Math.max(1,Math.min(20,+$('#measureRows').value||6));$('#stitches').value=n;$('#rows').value=rows}else{n=+$('#stitches').value;rows=+$('#rows').value}if(mainModel){main.scene.remove(mainModel);mainModel.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}mainModel=new THREE.Group();main.scene.add(mainModel);let rad=.025+(+$('#yarnSize').value)*.004,mat=new THREE.MeshStandardMaterial({color:$('#yarnColor').value,roughness:.9}),gap=rad*4.5,h={single:1.15,half:1.55,double:2.05}[ $('#stitchType').value]||1.1;for(let y=0;y<rows;y++)for(let i=0;i<n;i++){let x=(i-(n-1)/2)*gap,Y=y*rad*5.5; tube(mainModel,[[x-gap*.3,Y,0],[x-gap*.3,Y+h*.3,rad],[x,Y+h*.8,rad],[x+gap*.2,Y+h,0],[x+gap*.3,Y+h*.5,-rad],[x,Y+h*.1,-rad],[x-gap*.3,Y,0]],rad,mat)}mainModel.scale.setScalar(Math.min(1,4/(n*gap)));main.camera.position.set(0,5,Math.max(7,n*rad*2));main.controls.target.set(0,rows*rad*2,0);main.controls.update();$('#totalStitches').textContent=n*rows;$('#sequence').textContent=Array(rows).fill(n).join(', ');let width=mode==='medidas'?(+$('#diameter').value||18):n/(+$('#gauge').value||18)*10;$('#estimatedWidth').textContent=width.toFixed(1).replace('.',',')+' cm';$('#formulaResult').textContent=`T = ${n} × ${rows} = ${n*rows}`}
+$('#buildBtn').onclick=buildMain;$('#stitches').oninput=e=>$('#stitchesOut').textContent=e.target.value;$('#rows').oninput=e=>$('#rowsOut').textContent=e.target.value;document.querySelectorAll('.segment').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.segment').forEach(x=>x.classList.toggle('active',x===b));$('#freeFields').hidden=mode!=='livre';$('#measureFields').hidden=mode!=='medidas';buildMain()});$('#resetView').onclick=()=>{main.camera.position.set(0,5,8);main.controls.target.set(0,.5,0);main.controls.update()};$('#topView').onclick=()=>{main.camera.position.set(0,12,.01);main.controls.update()};
+let sq=sceneFor($('#square3d'),'#e6e5dc'),sqModel=null;
+function params(){return{rounds:Math.max(1,Math.min(8,+$('#sqRounds').value||4)),cluster:Math.max(2,Math.min(5,+$('#sqCluster').value||3)),chain:Math.max(1,Math.min(4,+$('#sqChain').value||2))}}
+function chart(q){let svg=$('#squareChart'),u=26,size=(q.rounds*2+3)*u,c=size/2,ns='http://www.w3.org/2000/svg';svg.setAttribute('viewBox',`0 0 ${size} ${size}`);svg.replaceChildren();let el=(tag,a)=>{let e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));return e};svg.append(el('rect',{x:0,y:0,width:size,height:size,rx:12,fill:'#fbfaf6'}));for(let r=1;r<=q.rounds;r++){let half=(r+.3)*u/1.2,left=c-half,side=2*half;svg.append(el('rect',{x:left,y:left,width:side,height:side,fill:'none',stroke:'#bdc8bd','stroke-dasharray':'3 4'}));if(r===1){let t=el('text',{x:c,y:c+6,'text-anchor':'middle','font-size':22,fill:'#28584c'});t.textContent='○';svg.append(t)}else{for(let s=0;s<4;s++)for(let i=0;i<r-1;i++){let t=(i+.5)/(r-1),x=s===0?left+t*side:s===1?left+side:s===2?left+(1-t)*side:left,y=s===0?left:s===1?left+t*side:s===2?left+side:left+(1-t)*side,a=el('text',{x,y,'text-anchor':'middle','font-size':16,'font-weight':'bold',fill:'#28584c'});a.textContent='Ŧ';svg.append(a)}for(let [x,y] of [[left,left],[left+side,left],[left+side,left+side],[left,left+side]]){let a=el('text',{x,y:y+4,'text-anchor':'middle','font-size':13,fill:'#9a5476'});a.textContent='○';svg.append(a)}}}}
+function buildSquare(){let q=params(),mat=new THREE.MeshStandardMaterial({color:$('#sqColor').value,roughness:.92});if(sqModel){sq.scene.remove(sqModel);sqModel.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}sqModel=new THREE.Group();sq.scene.add(sqModel);let r=.055,step=.34,h=.17;for(let i=0;i<4;i++){let p=[];for(let j=0;j<=32;j++){let a=j/32*Math.PI*2;p.push([Math.cos(a)*.16,Math.sin(a)*.09,0])}tube(sqModel,p,r,mat)}for(let rd=2;rd<=q.rounds+1;rd++){let half=(rd-1)*step;for(let side=0;side<4;side++)for(let k=0;k<rd-1;k++){let t=(k+.5)/(rd-1),x=side===0?-half+2*half*t:side===1?half:side===2?half-2*half*t:-half,z=side===0?-half:side===1?-half+2*half*t:side===2?half:half-2*half*t;for(let s=0;s<q.cluster;s++){let dx=(s-(q.cluster-1)/2)*.075,Y=(rd-2)*h;tube(sqModel,[[x+dx,Y-.03,z],[x+dx,Y+h*.25,z+.05],[x+dx*.7,Y+h*.75,z+.07],[x,Y+h,z],[x-dx*.7,Y+h*.75,z-.07],[x-dx,Y+h*.25,z-.05],[x-dx,Y-.03,z]],r,mat)}}for(let sx of [-1,1])for(let sz of [-1,1])tube(sqModel,[[sx*half,(rd-2)*h+.05,sz*half],[sx*(half+.08),(rd-2)*h+.1,sz*(half+.08)],[sx*half,(rd-2)*h+.05,sz*half]],r,mat)}sq.camera.position.set(0,Math.max(3,q.rounds*.7),Math.max(5,q.rounds*1.1));sq.controls.target.set(0,.15,0);sq.controls.update();chart(q);let groups=4*(q.rounds-1)*q.rounds/2,points=4+Array.from({length:q.rounds-1},(_,i)=>4*(i+1)*(q.cluster+q.chain)).reduce((a,b)=>a+b,0);$('#sqRoundsStat').textContent=q.rounds;$('#sqClustersStat').textContent=groups;$('#sqPointsStat').textContent=points;$('#sqRecipeText').textContent=`Anel central: 4 correntinhas fechadas com ponto baixíssimo. Carreiras seguintes: grupos de ${q.cluster} pontos altos separados por ${q.chain} correntinhas (esquema didático).`}
+$('#sqBuild').onclick=buildSquare;['sqRounds','sqCluster','sqChain','sqColor'].forEach(id=>$('#'+id).addEventListener('change',buildSquare));$('#sqExport').onclick=()=>{let svg=$('#squareChart').cloneNode(true),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'})),w=window.open('','_blank');if(w){w.document.write(`<img src="${url}" style="max-width:100%">`);w.document.close();w.print()}};buildMain();buildSquare();
+</script>
+<script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));</script>
+</body></html>
