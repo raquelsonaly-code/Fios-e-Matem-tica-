@@ -13,7 +13,7 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<header class="topbar"><div class="brand"><strong>✳ Fios & Matemática</strong><small>Laboratório de crochê 3D</small></div><b>BETA 2.1</b></header>
+<header class="topbar"><div class="brand"><strong>✳ Fios & Matemática</strong><small>Laboratório de crochê 3D</small></div><b>BETA 2.2</b></header>
 <main class="layout">
 <section class="intro"><span class="eyebrow">CRIATIVIDADE • GEOMETRIA • ARTESANATO</span><h1>Transforme pontos em <em>formas.</em></h1><p>Construa suas peças de crochê e descubra a matemática que existe em cada carreira.</p></section>
 <section class="workspace">
@@ -34,7 +34,86 @@ import * as THREE from 'three';import {OrbitControls} from 'three/addons/control
 function sceneFor(el,bg){let scene=new THREE.Scene();scene.background=new THREE.Color(bg);let camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,4,7);let renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;el.append(renderer.domElement);let controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;scene.add(new THREE.HemisphereLight(0xfff8e9,0x8b9185,2));let light=new THREE.DirectionalLight(0xfff1dc,3);light.position.set(-3,7,5);scene.add(light);let fill=new THREE.DirectionalLight(0xffffff,1.2);fill.position.set(5,3,-4);scene.add(fill);let resize=()=>{let w=el.clientWidth||320,h=el.clientHeight||280;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};new ResizeObserver(resize).observe(el);resize();(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();return{scene,camera,controls}}
 function tube(parent,pts,r,mat){let c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal');let m=new THREE.Mesh(new THREE.TubeGeometry(c,36,r,8,false),mat);m.castShadow=true;parent.add(m)}
 let main=sceneFor($('#canvasWrap'),'#e9e8df'),mainModel=null,mode='livre';
-function buildMain(){let n,rows;if(mode==='medidas'){n=Math.max(4,Math.min(48,Math.round((+$('#diameter').value||18)*(+$('#gauge').value||18)/10)));rows=Math.max(1,Math.min(20,+$('#measureRows').value||6));$('#stitches').value=n;$('#rows').value=rows}else{n=+$('#stitches').value;rows=+$('#rows').value}if(mainModel){main.scene.remove(mainModel);mainModel.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}mainModel=new THREE.Group();main.scene.add(mainModel);let rad=.025+(+$('#yarnSize').value)*.004,mat=new THREE.MeshStandardMaterial({color:$('#yarnColor').value,roughness:.9}),gap=rad*4.5,h={single:1.15,half:1.55,double:2.05}[ $('#stitchType').value]||1.1;for(let y=0;y<rows;y++)for(let i=0;i<n;i++){let x=(i-(n-1)/2)*gap,Y=y*rad*5.5; tube(mainModel,[[x-gap*.3,Y,0],[x-gap*.3,Y+h*.3,rad],[x,Y+h*.8,rad],[x+gap*.2,Y+h,0],[x+gap*.3,Y+h*.5,-rad],[x,Y+h*.1,-rad],[x-gap*.3,Y,0]],rad,mat)}mainModel.scale.setScalar(Math.min(1,4/(n*gap)));main.camera.position.set(0,5,Math.max(7,n*rad*2));main.controls.target.set(0,rows*rad*2,0);main.controls.update();$('#totalStitches').textContent=n*rows;$('#sequence').textContent=Array(rows).fill(n).join(', ');let width=mode==='medidas'?(+$('#diameter').value||18):n/(+$('#gauge').value||18)*10;$('#estimatedWidth').textContent=width.toFixed(1).replace('.',',')+' cm';$('#formulaResult').textContent=`T = ${n} × ${rows} = ${n*rows}`}
+function buildMain(){
+ let n,rows;
+ if(mode==='medidas'){
+  n=Math.max(4,Math.min(48,Math.round((+$('#diameter').value||18)*(+$('#gauge').value||18)/10)));
+  rows=Math.max(1,Math.min(20,+$('#measureRows').value||6));
+  $('#stitches').value=n;$('#rows').value=rows;
+ }else{n=+$('#stitches').value;rows=+$('#rows').value}
+ if(mainModel){
+  main.scene.remove(mainModel);
+  mainModel.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose()});
+ }
+ mainModel=new THREE.Group();main.scene.add(mainModel);
+ const yarnRadius=(.018+(+$('#yarnSize').value)*.006);
+ const mat=new THREE.MeshStandardMaterial({color:$('#yarnColor').value,roughness:.88,metalness:0});
+ const stitch=$('#stitchType').value;
+ const stitchHeight={chain:.12,single:.30,half:.43,double:.62}[stitch]||.30;
+ const pitch=.235;
+ const rowGap=stitchHeight*.82;
+ const zDepth=yarnRadius*1.15;
+
+ // Cada carreira é construída como um fio contínuo, com laçadas em V
+ // que se encaixam visualmente na carreira anterior.
+ for(let row=0;row<rows;row++){
+  const pts=[];
+  const yBase=row*rowGap;
+  const direction=row%2===0?1:-1;
+  for(let k=0;k<n;k++){
+   const i=direction===1?k:n-1-k;
+   const cx=(i-(n-1)/2)*pitch;
+   const y=yBase;
+   const z=(row%2===0?1:-1)*zDepth;
+   const half=pitch*.47;
+   const h=stitchHeight;
+   const stitchPts=[
+    [cx-half,y,z],
+    [cx-half*.92,y+h*.34,z+zDepth],
+    [cx-half*.48,y+h*.78,z+zDepth*1.5],
+    [cx,y+h,z],
+    [cx+half*.48,y+h*.78,z-zDepth*1.5],
+    [cx+half*.92,y+h*.34,z-zDepth],
+    [cx+half,y,z]
+   ];
+   if(pts.length)pts.push([cx-half,y,z]);
+   pts.push(...stitchPts.slice(1));
+  }
+  if(pts.length>1){
+   const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal');
+   const geometry=new THREE.TubeGeometry(curve,Math.max(100,n*18),yarnRadius,10,false);
+   const mesh=new THREE.Mesh(geometry,mat);mesh.castShadow=true;mesh.receiveShadow=true;mainModel.add(mesh);
+  }
+ }
+ // Pequenas ligações entre carreiras para sugerir o entrelaçamento do tecido.
+ for(let row=1;row<rows;row++){
+  for(let i=0;i<n;i++){
+   const x=(i-(n-1)/2)*pitch;
+   const y0=(row-1)*rowGap+stitchHeight*.35;
+   const y1=row*rowGap+stitchHeight*.22;
+   const z=(row%2===0?-1:1)*zDepth*.8;
+   const curve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(x-pitch*.19,y0,-z),
+    new THREE.Vector3(x,y0+(y1-y0)*.45,z),
+    new THREE.Vector3(x+pitch*.19,y1,-z)
+   ]);
+   mainModel.add(new THREE.Mesh(new THREE.TubeGeometry(curve,12,yarnRadius*.78,8,false),mat));
+  }
+ }
+ // Base discreta para dar referência de escala e apoiar a visualização.
+ const width=n*pitch;
+ const centerY=((rows-1)*rowGap+stitchHeight)/2;
+ mainModel.position.set(0,-centerY,0);
+ const fit=Math.min(1,4.5/Math.max(width,((rows-1)*rowGap+stitchHeight)));
+ mainModel.scale.setScalar(fit);
+ main.camera.position.set(0,Math.max(2.8,rows*rowGap*.75+1.8),Math.max(6,width*.78));
+ main.controls.target.set(0,0,0);main.controls.update();
+ $('#totalStitches').textContent=n*rows;
+ $('#sequence').textContent=Array(rows).fill(n).join(', ');
+ const widthCm=mode==='medidas'?(+$('#diameter').value||18):n/(+$('#gauge').value||18)*10;
+ $('#estimatedWidth').textContent=widthCm.toFixed(1).replace('.',',')+' cm';
+ $('#formulaResult').textContent=`T = ${n} × ${rows} = ${n*rows}`;
+}
 $('#buildBtn').onclick=buildMain;$('#stitches').oninput=e=>$('#stitchesOut').textContent=e.target.value;$('#rows').oninput=e=>$('#rowsOut').textContent=e.target.value;document.querySelectorAll('.segment').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.segment').forEach(x=>x.classList.toggle('active',x===b));$('#freeFields').hidden=mode!=='livre';$('#measureFields').hidden=mode!=='medidas';buildMain()});$('#resetView').onclick=()=>{main.camera.position.set(0,5,8);main.controls.target.set(0,.5,0);main.controls.update()};$('#topView').onclick=()=>{main.camera.position.set(0,12,.01);main.controls.update()};
 let sq=sceneFor($('#square3d'),'#e6e5dc'),sqModel=null;
 function params(){return{rounds:Math.max(1,Math.min(8,+$('#sqRounds').value||4)),cluster:Math.max(2,Math.min(5,+$('#sqCluster').value||3)),chain:Math.max(1,Math.min(4,+$('#sqChain').value||2))}}
