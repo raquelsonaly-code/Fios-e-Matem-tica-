@@ -1,1 +1,10 @@
-{"name":"Fios & Matemática","short_name":"Fios & Matemática","start_url":"./","display":"standalone","background_color":"#f1f6fa","theme_color":"#17466c","description":"Laboratório de crochê hiperbólico e matemática."}
+{
+  "name": "Fios & Matemática",
+  "short_name": "Fios & Mat",
+  "description": "Laboratório de crochê tridimensional e matemática.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#173d35",
+  "icons": []
+}

@@ -1,23 +1,95 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17466c"><meta name="description" content="Laboratório 3D de crochê hiperbólico e matemática.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-<title>Fios & Matemática</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#173d35" />
+  <meta name="description" content="Laboratório de crochê tridimensional e matemática." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Fios & Matemática</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-<header><div class="brand"><div class="logo">✿</div><div><strong>Fios & Matemática</strong><small>Laboratório de crochê hiperbólico</small></div></div><span class="version">3D · Protótipo 1.4</span></header>
-<main>
-<section class="intro"><span>ATELIÊ MATEMÁTICO</span><h1>Veja o crochê antes de fazê-lo.</h1><p>Explore uma peça hiperbólica formada por laçadas tridimensionais que representam os pontos baixos.</p></section>
-<section class="viewer card"><div class="viewer-head"><div><small>MODELO TRIDIMENSIONAL</small><h2>Crochê hiperbólico em pontos baixos</h2></div><span class="live">● Atualização ao vivo</span></div><div id="scene"><div id="loading">Preparando os pontos de crochê…</div></div><div class="hint">Arraste para girar · pinça ou roda para aproximar</div></section>
-<section class="card controls"><h2>Configurações do crochê</h2>
-<label>Pontos iniciais <output id="initialOut">12</output><input id="initial" type="range" min="8" max="24" value="12" step="2"></label>
-<label>Aumento por carreira <output id="growthOut">18%</output><input id="growth" type="range" min="5" max="35" value="18"></label>
-<label>Quantidade de carreiras <output id="rowsOut">22</output><input id="rows" type="range" min="8" max="30" value="22"></label>
-<label>Cor do fio<select id="yarn"><option value="#e6c96d">Amarelo natural</option><option value="#287da7" selected>Azul oceano</option><option value="#d982a5">Rosa</option><option value="#6c9a78">Verde sálvia</option><option value="#d9d0bd">Cru</option><option value="#765b91">Lilás</option></select></label>
-<div class="actions"><button id="reset">Reiniciar visualização</button><button id="save">Imprimir receita</button></div></section>
-<section class="card math"><h2>Matemática do crescimento</h2><p>Cada laçada representa um ponto baixo estilizado. O aumento do número de pontos por carreira amplia a circunferência e pode produzir ondulações no tecido.</p><div class="stats"><div><strong id="lastCount">—</strong><small>Pontos na última carreira</small></div><div><strong id="totalCount">—</strong><small>Total estimado de pontos</small></div><div><strong id="growthTotal">—</strong><small>Crescimento acumulado</small></div></div><div class="table-wrap"><table><thead><tr><th>Carreira</th><th>Pontos</th><th>Aumentos</th></tr></thead><tbody id="rowsTable"></tbody></table></div></section>
-</main><footer>Fios & Matemática · Geometria, criatividade e crochê</footer>
-<script type="module" src="app.js"></script>
-</body></html>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><span class="brand-mark">✳</span><span><strong>Fios & Matemática</strong><small>Laboratório de crochê 3D</small></span></a>
+    <span class="version">BETA 2.0</span>
+  </header>
+
+  <main class="layout" id="inicio">
+    <section class="intro">
+      <p class="eyebrow">CRIATIVIDADE • GEOMETRIA • ARTESANATO</p>
+      <h1>Transforme pontos em <em>formas.</em></h1>
+      <p>Construa suas peças de crochê e descubra a matemática que existe em cada carreira.</p>
+    </section>
+
+    <section class="workspace">
+      <aside class="controls panel">
+        <div class="panel-heading"><div><span class="eyebrow">SEU PROJETO</span><h2>Construção</h2></div><span class="step-number">01</span></div>
+        <label class="field-label">Modo de criação</label>
+        <div class="segmented" role="group" aria-label="Modo de criação">
+          <button class="segment active" data-mode="livre">Livre</button>
+          <button class="segment" data-mode="medidas">Por medidas</button>
+        </div>
+
+        <div id="freeFields">
+          <label class="field-label" for="stitches">Pontos por carreira <output id="stitchesOut">18</output></label>
+          <input id="stitches" type="range" min="4" max="48" value="18" />
+          <label class="field-label" for="rows">Quantidade de carreiras <output id="rowsOut">6</output></label>
+          <input id="rows" type="range" min="1" max="20" value="6" />
+        </div>
+        <div id="measureFields" class="hidden">
+          <label class="field-label" for="diameter">Largura desejada (cm)</label>
+          <input id="diameter" type="number" min="5" max="80" value="18" />
+          <label class="field-label" for="gauge">Pontos em 10 cm (amostra)</label>
+          <input id="gauge" type="number" min="4" max="40" value="18" />
+          <label class="field-label" for="measureRows">Carreiras</label>
+          <input id="measureRows" type="number" min="1" max="30" value="6" />
+        </div>
+
+        <label class="field-label" for="stitchType">Tipo de ponto</label>
+        <select id="stitchType">
+          <option value="chain">Correntinha</option>
+          <option value="single" selected>Ponto baixo</option>
+          <option value="half">Meio ponto alto</option>
+          <option value="double">Ponto alto</option>
+        </select>
+
+        <label class="field-label" for="yarnColor">Cor do fio</label>
+        <div class="color-row"><input id="yarnColor" type="color" value="#c77d55" /><span id="colorName">Terracota</span></div>
+        <label class="field-label" for="yarnSize">Espessura do fio <output id="yarnOut">Média</output></label>
+        <input id="yarnSize" type="range" min="1" max="5" value="3" />
+        <button class="primary-button" id="buildBtn">Construir peça <span>↗</span></button>
+        <p class="microcopy">Dica: arraste para girar o modelo e use o gesto de pinça para aproximar no celular.</p>
+      </aside>
+
+      <section class="viewer panel">
+        <div class="viewer-head"><div><span class="eyebrow">VISUALIZAÇÃO INTERATIVA</span><h2>Seu crochê em 3D</h2></div><span class="live-dot">AO VIVO</span></div>
+        <div id="canvasWrap" class="canvas-wrap"><div id="loading" class="loading">Preparando os pontos de crochê…</div><div class="view-tools"><button id="resetView" title="Centralizar visualização">◎</button><button id="topView" title="Vista superior">▦</button></div></div>
+        <div class="viewer-footer"><span>Arraste para girar</span><span>•</span><span>Roda ou pinça para zoom</span></div>
+      </section>
+    </section>
+
+    <section class="math-section">
+      <div class="section-title"><div><span class="eyebrow">MATEMÁTICA PRESENTE NO FAZER</span><h2>O que sua peça nos ensina?</h2></div><span class="math-symbol">∑</span></div>
+      <div class="math-grid">
+        <article class="math-card"><span class="math-icon">#</span><h3>Quantidade de pontos</h3><strong id="totalStitches">108</strong><p>pontos construídos no total</p></article>
+        <article class="math-card"><span class="math-icon">↗</span><h3>Sequência por carreira</h3><strong id="sequence">18, 18, 18, 18, 18, 18</strong><p>regularidade da construção</p></article>
+        <article class="math-card"><span class="math-icon">π</span><h3>Relação com medidas</h3><strong id="estimatedWidth">10,0 cm</strong><p>largura estimada pela amostra</p></article>
+      </div>
+      <div class="formula-box"><div><span class="eyebrow">MODELO MATEMÁTICO</span><h3 id="formulaTitle">Quantidade total de pontos</h3><p id="formulaText">T = pontos por carreira × número de carreiras</p></div><div class="formula-result" id="formulaResult">T = 18 × 6 = 108</div></div>
+    </section>
+
+    <footer><span>Fios & Matemática</span><span>Aprender, criar e calcular — uma laçada de cada vez.</span></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));</script>
+</body>
+</html>
