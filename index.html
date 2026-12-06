@@ -1,125 +1,441 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173d35"><meta name="description" content="Laboratório de crochê tridimensional e matemática.">
-<link rel="manifest" href="manifest.webmanifest"><title>Fios & Matemática</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-:root{--g:#173d35;--g2:#28584c;--bg:#f7f5ef;--paper:#fffefa;--ink:#202b27;--muted:#78827c;--line:#e8e7df}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}.topbar{padding:18px max(20px,calc((100vw - 1200px)/2));background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;color:var(--g)}.brand strong,.brand small{display:block}.brand small{font-size:11px;color:var(--muted)}.layout{max-width:1200px;margin:auto;padding:32px 20px}.eyebrow{font-size:9px;letter-spacing:1.6px;font-weight:700;color:#87948b}.intro h1{font:700 clamp(32px,5vw,52px) 'Playfair Display';margin:8px 0}.intro h1 em{color:var(--g2)}.intro p{color:var(--muted);font-size:14px}.workspace{display:grid;grid-template-columns:290px 1fr;gap:16px;margin-top:24px}.panel,.sq-controls,.sq-stage,.math-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}.panel h2,.sq-head h2,.section-title h2{font:600 23px 'Playfair Display';margin:6px 0 16px}.field-label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin:15px 0 7px}.segment{width:49%;padding:9px;border:0;border-radius:7px;background:#edf0eb;color:var(--g)}.segment.active,.primary,.sq-actions button{background:var(--g);color:white}.segments{background:#edf0eb;padding:4px;border-radius:9px}input[type=range]{width:100%;accent-color:var(--g)}input[type=number],select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:white}input[type=color]{width:42px;height:30px}.primary{width:100%;border:0;border-radius:8px;padding:12px;margin-top:20px;font-weight:700}.microcopy,.sq-note{font-size:10px;line-height:1.5;color:var(--muted)}.viewer-head,.section-title{display:flex;justify-content:space-between;align-items:center}.canvas-wrap{height:370px;border-radius:10px;overflow:hidden;background:#e9e8df;position:relative}.canvas-wrap canvas,.sq3d canvas{width:100%;height:100%;display:block}.view-tools{position:absolute;right:10px;top:10px}.view-tools button{padding:8px;border:1px solid #ddd;border-radius:7px;background:#ffffffdd}.math-section{margin-top:34px}.math-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.math-card h3{font-size:11px;color:var(--muted)}.math-card strong{font:600 22px 'Playfair Display';color:var(--g);overflow-wrap:anywhere}.math-card p{font-size:10px;color:var(--muted)}.formula{display:flex;justify-content:space-between;gap:12px;background:#e9eee7;border-radius:12px;padding:16px;margin-top:10px}.formula strong{color:var(--g)}#squareModule{margin-top:36px}.sq-head p{font-size:12px;color:var(--muted)}.sq-layout{display:grid;grid-template-columns:230px 1fr;gap:12px}.sq-controls label{display:block;font-size:11px;font-weight:700;margin:12px 0 5px}.sq-controls input{width:100%;padding:8px;border:1px solid var(--line);border-radius:7px}.sq-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.sq-actions button{border:0;border-radius:7px;padding:10px;font-size:11px}.sq-actions .secondary{background:#e9eee7;color:var(--g)}.sq-panes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sq-pane{background:#f2f0e9;border-radius:9px;padding:10px;min-width:0}.sq-pane h3{font:600 15px 'Playfair Display'}.sq3d{height:280px;background:#e6e5dc;border-radius:8px;overflow:hidden}#squareChart{width:100%;max-height:300px}.sq-legend{font-size:10px;color:var(--g);display:flex;gap:8px;flex-wrap:wrap}.sq-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.sq-stat{background:#f2f3ed;padding:9px;border-radius:8px}.sq-stat strong{display:block;color:var(--g);font:600 18px 'Playfair Display'}.sq-stat span{font-size:10px;color:var(--muted)}footer{margin-top:35px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
-@media(max-width:800px){.layout{padding:24px 13px}.workspace,.sq-layout{grid-template-columns:1fr}.viewer{order:1}.controls{order:2}.sq-panes{grid-template-columns:1fr}.canvas-wrap{height:320px}.math-grid{grid-template-columns:1fr 1fr}.math-card:last-child{grid-column:span 2}.formula,footer{flex-direction:column}}
-@media(max-width:420px){.math-grid{grid-template-columns:1fr}.math-card:last-child{grid-column:auto}}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-</head>
-<body>
-<header class="topbar"><div class="brand"><strong>✳ Fios & Matemática</strong><small>Laboratório de crochê 3D</small></div><b>BETA 2.2</b></header>
-<main class="layout">
-<section class="intro"><span class="eyebrow">CRIATIVIDADE • GEOMETRIA • ARTESANATO</span><h1>Transforme pontos em <em>formas.</em></h1><p>Construa suas peças de crochê e descubra a matemática que existe em cada carreira.</p></section>
-<section class="workspace">
-<aside class="panel controls"><span class="eyebrow">SEU PROJETO</span><h2>Construção</h2>
-<label class="field-label">Modo de criação</label><div class="segments"><button class="segment active" data-mode="livre">Livre</button><button class="segment" data-mode="medidas">Por medidas</button></div>
-<div id="freeFields"><label class="field-label">Pontos por carreira <output id="stitchesOut">18</output></label><input id="stitches" type="range" min="4" max="48" value="18"><label class="field-label">Quantidade de carreiras <output id="rowsOut">6</output></label><input id="rows" type="range" min="1" max="20" value="6"></div>
-<div id="measureFields" hidden><label class="field-label">Largura desejada (cm)</label><input id="diameter" type="number" value="18" min="5" max="80"><label class="field-label">Pontos em 10 cm (amostra)</label><input id="gauge" type="number" value="18" min="4" max="40"><label class="field-label">Carreiras</label><input id="measureRows" type="number" value="6" min="1" max="30"></div>
-<label class="field-label">Tipo de ponto</label><select id="stitchType"><option value="chain">Correntinha</option><option value="single" selected>Ponto baixo</option><option value="half">Meio ponto alto</option><option value="double">Ponto alto</option></select>
-<label class="field-label">Cor do fio</label><input id="yarnColor" type="color" value="#c77d55"><label class="field-label">Espessura do fio</label><input id="yarnSize" type="range" min="1" max="5" value="3"><button class="primary" id="buildBtn">Construir peça ↗</button><p class="microcopy">Arraste para girar e use a pinça para aproximar no celular.</p></aside>
-<section class="panel viewer"><div class="viewer-head"><div><span class="eyebrow">VISUALIZAÇÃO INTERATIVA</span><h2>Seu crochê em 3D</h2></div><b>AO VIVO</b></div><div id="canvasWrap" class="canvas-wrap"><div class="view-tools"><button id="resetView">◎</button><button id="topView">▦</button></div></div></section>
-</section>
-<section class="math-section"><span class="eyebrow">MATEMÁTICA PRESENTE NO FAZER</span><h2 class="section-title">O que sua peça nos ensina?</h2><div class="math-grid"><article class="math-card"><h3>Quantidade de pontos</h3><strong id="totalStitches">108</strong><p>pontos no total</p></article><article class="math-card"><h3>Sequência por carreira</h3><strong id="sequence">18, 18, 18, 18, 18, 18</strong><p>regularidade da construção</p></article><article class="math-card"><h3>Relação com medidas</h3><strong id="estimatedWidth">10,0 cm</strong><p>largura estimada</p></article></div><div class="formula"><div><span class="eyebrow">MODELO MATEMÁTICO</span><p>T = pontos por carreira × número de carreiras</p></div><strong id="formulaResult">T = 18 × 6 = 108</strong></div></section>
-<section id="squareModule"><div class="sq-head"><span class="eyebrow">MÓDULO 01 • GRÁFICO + MODELO 3D</span><h2>Quadrado da vovó (Granny Square)</h2><p>Configure as carreiras e acompanhe o gráfico e o modelo 3D lado a lado.</p></div><div class="sq-layout"><aside class="sq-controls"><label>Quantidade de carreiras</label><input id="sqRounds" type="number" min="1" max="8" value="4"><label>Pontos altos por grupo</label><input id="sqCluster" type="number" min="2" max="5" value="3"><label>Correntinhas nos espaços</label><input id="sqChain" type="number" min="1" max="4" value="2"><label>Cor do fio</label><input id="sqColor" type="color" value="#d8c8a8"><div class="sq-actions"><button id="sqBuild">Atualizar quadrado</button><button class="secondary" id="sqExport">Imprimir gráfico</button></div><p id="sqRecipeText" class="sq-note"></p></aside><div class="sq-stage"><div class="sq-panes"><div class="sq-pane"><h3>Modelo 3D</h3><div id="square3d" class="sq3d"></div></div><div class="sq-pane"><h3>Gráfico de símbolos</h3><svg id="squareChart" role="img" aria-label="Gráfico esquemático de crochê"></svg><div class="sq-legend">○ corr.　 ● pbx.　 + pb.　 T mpa.　 Ŧ pa.</div></div></div><div class="sq-stats"><div class="sq-stat"><strong id="sqRoundsStat">4</strong><span>carreiras</span></div><div class="sq-stat"><strong id="sqClustersStat">12</strong><span>grupos estimados</span></div><div class="sq-stat"><strong id="sqPointsStat">60</strong><span>pontos estimados</span></div></div><p class="sq-note">Representação didática esquemática: confirme contagens, cantos e viradas antes de usar como receita definitiva de execução.</p></div></div></section>
-<footer><b>Fios & Matemática</b><span>Aprender, criar e calcular — uma laçada de cada vez.</span></footer>
-</main>
 <script type="module">
-import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';const $=s=>document.querySelector(s);
-function sceneFor(el,bg){let scene=new THREE.Scene();scene.background=new THREE.Color(bg);let camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,4,7);let renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;el.append(renderer.domElement);let controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;scene.add(new THREE.HemisphereLight(0xfff8e9,0x8b9185,2));let light=new THREE.DirectionalLight(0xfff1dc,3);light.position.set(-3,7,5);scene.add(light);let fill=new THREE.DirectionalLight(0xffffff,1.2);fill.position.set(5,3,-4);scene.add(fill);let resize=()=>{let w=el.clientWidth||320,h=el.clientHeight||280;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};new ResizeObserver(resize).observe(el);resize();(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();return{scene,camera,controls}}
-function tube(parent,pts,r,mat){let c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal');let m=new THREE.Mesh(new THREE.TubeGeometry(c,36,r,8,false),mat);m.castShadow=true;parent.add(m)}
-let main=sceneFor($('#canvasWrap'),'#e9e8df'),mainModel=null,mode='livre';
-function buildMain(){
- let n,rows;
- if(mode==='medidas'){
-  n=Math.max(4,Math.min(48,Math.round((+$('#diameter').value||18)*(+$('#gauge').value||18)/10)));
-  rows=Math.max(1,Math.min(20,+$('#measureRows').value||6));
-  $('#stitches').value=n;$('#rows').value=rows;
- }else{n=+$('#stitches').value;rows=+$('#rows').value}
- if(mainModel){
-  main.scene.remove(mainModel);
-  mainModel.traverse(o=>{o.geometry?.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose()});
- }
- mainModel=new THREE.Group();main.scene.add(mainModel);
- const yarnRadius=(.018+(+$('#yarnSize').value)*.006);
- const mat=new THREE.MeshStandardMaterial({color:$('#yarnColor').value,roughness:.88,metalness:0});
- const stitch=$('#stitchType').value;
- const stitchHeight={chain:.12,single:.30,half:.43,double:.62}[stitch]||.30;
- const pitch=.235;
- const rowGap=stitchHeight*.82;
- const zDepth=yarnRadius*1.15;
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
- // Cada carreira é construída como um fio contínuo, com laçadas em V
- // que se encaixam visualmente na carreira anterior.
- for(let row=0;row<rows;row++){
-  const pts=[];
-  const yBase=row*rowGap;
-  const direction=row%2===0?1:-1;
-  for(let k=0;k<n;k++){
-   const i=direction===1?k:n-1-k;
-   const cx=(i-(n-1)/2)*pitch;
-   const y=yBase;
-   const z=(row%2===0?1:-1)*zDepth;
-   const half=pitch*.47;
-   const h=stitchHeight;
-   const stitchPts=[
-    [cx-half,y,z],
-    [cx-half*.92,y+h*.34,z+zDepth],
-    [cx-half*.48,y+h*.78,z+zDepth*1.5],
-    [cx,y+h,z],
-    [cx+half*.48,y+h*.78,z-zDepth*1.5],
-    [cx+half*.92,y+h*.34,z-zDepth],
-    [cx+half,y,z]
-   ];
-   if(pts.length)pts.push([cx-half,y,z]);
-   pts.push(...stitchPts.slice(1));
-  }
-  if(pts.length>1){
-   const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal');
-   const geometry=new THREE.TubeGeometry(curve,Math.max(100,n*18),yarnRadius,10,false);
-   const mesh=new THREE.Mesh(geometry,mat);mesh.castShadow=true;mesh.receiveShadow=true;mainModel.add(mesh);
-  }
- }
- // Pequenas ligações entre carreiras para sugerir o entrelaçamento do tecido.
- for(let row=1;row<rows;row++){
-  for(let i=0;i<n;i++){
-   const x=(i-(n-1)/2)*pitch;
-   const y0=(row-1)*rowGap+stitchHeight*.35;
-   const y1=row*rowGap+stitchHeight*.22;
-   const z=(row%2===0?-1:1)*zDepth*.8;
-   const curve=new THREE.CatmullRomCurve3([
-    new THREE.Vector3(x-pitch*.19,y0,-z),
-    new THREE.Vector3(x,y0+(y1-y0)*.45,z),
-    new THREE.Vector3(x+pitch*.19,y1,-z)
-   ]);
-   mainModel.add(new THREE.Mesh(new THREE.TubeGeometry(curve,12,yarnRadius*.78,8,false),mat));
-  }
- }
- // Base discreta para dar referência de escala e apoiar a visualização.
- const width=n*pitch;
- const centerY=((rows-1)*rowGap+stitchHeight)/2;
- mainModel.position.set(0,-centerY,0);
- const fit=Math.min(1,4.5/Math.max(width,((rows-1)*rowGap+stitchHeight)));
- mainModel.scale.setScalar(fit);
- main.camera.position.set(0,Math.max(2.8,rows*rowGap*.75+1.8),Math.max(6,width*.78));
- main.controls.target.set(0,0,0);main.controls.update();
- $('#totalStitches').textContent=n*rows;
- $('#sequence').textContent=Array(rows).fill(n).join(', ');
- const widthCm=mode==='medidas'?(+$('#diameter').value||18):n/(+$('#gauge').value||18)*10;
- $('#estimatedWidth').textContent=widthCm.toFixed(1).replace('.',',')+' cm';
- $('#formulaResult').textContent=`T = ${n} × ${rows} = ${n*rows}`;
+const $ = s => document.querySelector(s);
+
+function sceneFor(el, bg) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(bg);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(0, 4, 7);
+
+  const renderer = new THREE.WebGLRenderer({antialias: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  el.append(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+
+  scene.add(new THREE.HemisphereLight(0xfff9ee, 0x7c8377, 1.9));
+  const light = new THREE.DirectionalLight(0xfff2de, 2.8);
+  light.position.set(-3.5, 7, 5.5);
+  scene.add(light);
+
+  const fill = new THREE.DirectionalLight(0xffffff, 1.1);
+  fill.position.set(5, 3, -4);
+  scene.add(fill);
+
+  const resize = () => {
+    const w = el.clientWidth || 320, h = el.clientHeight || 280;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  };
+  new ResizeObserver(resize).observe(el);
+  resize();
+
+  (function loop() {
+    requestAnimationFrame(loop);
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+
+  return {scene, camera, controls};
 }
-$('#buildBtn').onclick=buildMain;$('#stitches').oninput=e=>$('#stitchesOut').textContent=e.target.value;$('#rows').oninput=e=>$('#rowsOut').textContent=e.target.value;document.querySelectorAll('.segment').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.segment').forEach(x=>x.classList.toggle('active',x===b));$('#freeFields').hidden=mode!=='livre';$('#measureFields').hidden=mode!=='medidas';buildMain()});$('#resetView').onclick=()=>{main.camera.position.set(0,5,8);main.controls.target.set(0,.5,0);main.controls.update()};$('#topView').onclick=()=>{main.camera.position.set(0,12,.01);main.controls.update()};
-let sq=sceneFor($('#square3d'),'#e6e5dc'),sqModel=null;
-function params(){return{rounds:Math.max(1,Math.min(8,+$('#sqRounds').value||4)),cluster:Math.max(2,Math.min(5,+$('#sqCluster').value||3)),chain:Math.max(1,Math.min(4,+$('#sqChain').value||2))}}
-function chart(q){let svg=$('#squareChart'),u=26,size=(q.rounds*2+3)*u,c=size/2,ns='http://www.w3.org/2000/svg';svg.setAttribute('viewBox',`0 0 ${size} ${size}`);svg.replaceChildren();let el=(tag,a)=>{let e=document.createElementNS(ns,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));return e};svg.append(el('rect',{x:0,y:0,width:size,height:size,rx:12,fill:'#fbfaf6'}));for(let r=1;r<=q.rounds;r++){let half=(r+.3)*u/1.2,left=c-half,side=2*half;svg.append(el('rect',{x:left,y:left,width:side,height:side,fill:'none',stroke:'#bdc8bd','stroke-dasharray':'3 4'}));if(r===1){let t=el('text',{x:c,y:c+6,'text-anchor':'middle','font-size':22,fill:'#28584c'});t.textContent='○';svg.append(t)}else{for(let s=0;s<4;s++)for(let i=0;i<r-1;i++){let t=(i+.5)/(r-1),x=s===0?left+t*side:s===1?left+side:s===2?left+(1-t)*side:left,y=s===0?left:s===1?left+t*side:s===2?left+side:left+(1-t)*side,a=el('text',{x,y,'text-anchor':'middle','font-size':16,'font-weight':'bold',fill:'#28584c'});a.textContent='Ŧ';svg.append(a)}for(let [x,y] of [[left,left],[left+side,left],[left+side,left+side],[left,left+side]]){let a=el('text',{x,y:y+4,'text-anchor':'middle','font-size':13,fill:'#9a5476'});a.textContent='○';svg.append(a)}}}}
-function buildSquare(){let q=params(),mat=new THREE.MeshStandardMaterial({color:$('#sqColor').value,roughness:.92});if(sqModel){sq.scene.remove(sqModel);sqModel.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}sqModel=new THREE.Group();sq.scene.add(sqModel);let r=.055,step=.34,h=.17;for(let i=0;i<4;i++){let p=[];for(let j=0;j<=32;j++){let a=j/32*Math.PI*2;p.push([Math.cos(a)*.16,Math.sin(a)*.09,0])}tube(sqModel,p,r,mat)}for(let rd=2;rd<=q.rounds+1;rd++){let half=(rd-1)*step;for(let side=0;side<4;side++)for(let k=0;k<rd-1;k++){let t=(k+.5)/(rd-1),x=side===0?-half+2*half*t:side===1?half:side===2?half-2*half*t:-half,z=side===0?-half:side===1?-half+2*half*t:side===2?half:half-2*half*t;for(let s=0;s<q.cluster;s++){let dx=(s-(q.cluster-1)/2)*.075,Y=(rd-2)*h;tube(sqModel,[[x+dx,Y-.03,z],[x+dx,Y+h*.25,z+.05],[x+dx*.7,Y+h*.75,z+.07],[x,Y+h,z],[x-dx*.7,Y+h*.75,z-.07],[x-dx,Y+h*.25,z-.05],[x-dx,Y-.03,z]],r,mat)}}for(let sx of [-1,1])for(let sz of [-1,1])tube(sqModel,[[sx*half,(rd-2)*h+.05,sz*half],[sx*(half+.08),(rd-2)*h+.1,sz*(half+.08)],[sx*half,(rd-2)*h+.05,sz*half]],r,mat)}sq.camera.position.set(0,Math.max(3,q.rounds*.7),Math.max(5,q.rounds*1.1));sq.controls.target.set(0,.15,0);sq.controls.update();chart(q);let groups=4*(q.rounds-1)*q.rounds/2,points=4+Array.from({length:q.rounds-1},(_,i)=>4*(i+1)*(q.cluster+q.chain)).reduce((a,b)=>a+b,0);$('#sqRoundsStat').textContent=q.rounds;$('#sqClustersStat').textContent=groups;$('#sqPointsStat').textContent=points;$('#sqRecipeText').textContent=`Anel central: 4 correntinhas fechadas com ponto baixíssimo. Carreiras seguintes: grupos de ${q.cluster} pontos altos separados por ${q.chain} correntinhas (esquema didático).`}
-$('#sqBuild').onclick=buildSquare;['sqRounds','sqCluster','sqChain','sqColor'].forEach(id=>$('#'+id).addEventListener('change',buildSquare));$('#sqExport').onclick=()=>{let svg=$('#squareChart').cloneNode(true),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'})),w=window.open('','_blank');if(w){w.document.write(`<img src="${url}" style="max-width:100%">`);w.document.close();w.print()}};buildMain();buildSquare();
-</script>
-<script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));</script>
-</body></html>
+
+// Gera textura procedural que imita a torção das fibras do fio de crochê
+function createYarnMaterial(hexColor, repeatX = 10) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = hexColor;
+  ctx.fillRect(0, 0, 128, 128);
+
+  // Fios torcidos claros e escuros em diagonal
+  for (let i = -128; i < 256; i += 10) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + 72, 128);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(i + 5, 0);
+    ctx.lineTo(i + 77, 128);
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, 2);
+  tex.colorSpace = THREE.SRGBColorSpace;
+
+  return new THREE.MeshStandardMaterial({
+    map: tex,
+    bumpMap: tex,
+    bumpScale: 0.018,
+    roughness: 0.92,
+    metalness: 0.0
+  });
+}
+
+function disposeGroup(scene, group) {
+  if (!group) return;
+  scene.remove(group);
+  const mats = new Set();
+  group.traverse(o => {
+    o.geometry?.dispose();
+    if (o.material) {
+      if (Array.isArray(o.material)) o.material.forEach(m => mats.add(m));
+      else mats.add(o.material);
+    }
+  });
+  mats.forEach(m => {
+    m.map?.dispose();
+    m.bumpMap?.dispose();
+    m.dispose();
+  });
+}
+
+function tube(parent, pts, r, mat, tubularSegments = 28) {
+  const curve = new THREE.CatmullRomCurve3(
+    pts.map(p => new THREE.Vector3(...p)),
+    false,
+    'centripetal'
+  );
+  const geom = new THREE.TubeGeometry(curve, tubularSegments, r, 8, false);
+  const mesh = new THREE.Mesh(geom, mat);
+  parent.add(mesh);
+  return mesh;
+}
+
+// =========================================================
+// 1. PEÇA EM CARREIRAS RETAS (Correntinha, pb, mpa, pa)
+// =========================================================
+const main = sceneFor($('#canvasWrap'), '#e9e8df');
+let mainModel = null;
+let mode = 'livre';
+
+function buildMain() {
+  let n, rows;
+  if (mode === 'medidas') {
+    n = Math.max(4, Math.min(48, Math.round((+$('#diameter').value \vert{}\vert{} 18) * (+$('#gauge').value || 18) / 10)));
+    rows = Math.max(1, Math.min(20, +$('#measureRows').value || 6));
+    $('#stitches').value = n;
+    $('#rows').value = rows;
+  } else {
+    n = +$('#stitches').value;
+    rows = +$('#rows').value;
+  }
+
+  disposeGroup(main.scene, mainModel);
+  mainModel = new THREE.Group();
+  main.scene.add(mainModel);
+
+  const yarnRadius = 0.022 + (+$('#yarnSize').value) * 0.0065;
+  const mat = createYarnMaterial($('#yarnColor').value, 6);
+  const stitch = $('#stitchType').value;
+
+  const specs = {
+    chain:  {h: 0.13, pitch: 0.24, gap: 0.12, lean: 0.01},
+    single: {h: 0.23, pitch: 0.23, gap: 0.19, lean: 0.03},
+    half:   {h: 0.35, pitch: 0.24, gap: 0.29, lean: 0.05},
+    double: {h: 0.49, pitch: 0.25, gap: 0.40, lean: 0.08}
+  };
+  const {h, pitch, gap, lean} = specs[stitch] || specs.single;
+  const half = pitch * 0.48;
+
+  for (let row = 0; row < rows; row++) {
+    const y0 = row * gap;
+    const dir = row % 2 === 0 ? 1 : -1;
+    // Alternância frente/verso típica de carreiras de ida e volta
+    const zFace = dir * yarnRadius * 0.65;
+
+    for (let k = 0; k < n; k++) {
+      const i = dir === 1 ? k : (n - 1 - k);
+      const cx = (i - (n - 1) / 2) * pitch;
+
+      if (stitch === 'chain') {
+        // Elo de correntinha: duas alças sobrepostas que formam o "V" deitado
+        tube(mainModel, [
+          [cx - half * 1.15, y0, -yarnRadius * 0.5],
+          [cx - half * 0.3, y0 + h * 0.55, yarnRadius * 1.1],
+          [cx + half * 0.55, y0 + h * 0.35, yarnRadius * 0.5],
+          [cx + half * 1.05, y0, -yarnRadius * 0.4]
+        ], yarnRadius, mat, 18);
+
+        tube(mainModel, [
+          [cx - half * 1.05, y0, yarnRadius * 0.4],
+          [cx - half * 0.3, y0 - h * 0.45, -yarnRadius * 1.0],
+          [cx + half * 0.55, y0 - h * 0.25, -yarnRadius * 0.4],
+          [cx + half * 1.15, y0, yarnRadius * 0.5]
+        ], yarnRadius * 0.92, mat, 18);
+      } else {
+        // 1) Corpo/pernas do ponto (V aberto na base subindo até o pescoço)
+        tube(mainModel, [
+          [cx - half * 0.72 * dir, y0, zFace],
+          [cx - half * 0.32 * dir + lean * 0.5, y0 + h * 0.52, zFace + dir * yarnRadius * 1.35],
+          [cx + lean, y0 + h * 0.88, zFace + dir * yarnRadius * 0.4],
+          [cx + half * 0.32 * dir + lean * 0.5, y0 + h * 0.52, zFace - dir * yarnRadius * 1.15],
+          [cx + half * 0.72 * dir, y0, -zFace * 0.5]
+        ], yarnRadius * 0.96, mat, 22);
+
+        // 2) Laçada envolvente no meio para mpa e pa (dá volume ao poste do ponto)
+        if (stitch === 'half' || stitch === 'double') {
+          const yMid = y0 + h * 0.48;
+          tube(mainModel, [
+            [cx - half * 0.45 + lean * 0.5, yMid - 0.02, -yarnRadius * 1.2],
+            [cx + lean * 0.5, yMid, yarnRadius * 1.5],
+            [cx + half * 0.45 + lean * 0.5, yMid + 0.03, -yarnRadius * 1.2]
+          ], yarnRadius * 0.85, mat, 14);
+        }
+
+        // 3) Correntinha de topo ("V" deitado que conecta ao próximo ponto)
+        const yTop = y0 + h * 0.92;
+        tube(mainModel, [
+          [cx - half * 0.95 + lean, yTop - 0.02, yarnRadius * 0.2],
+          [cx - half * 0.1 + lean, yTop + 0.03, yarnRadius * 1.35],
+          [cx + half * 1.05 + lean, yTop, yarnRadius * 0.15]
+        ], yarnRadius * 0.95, mat, 16);
+
+        tube(mainModel, [
+          [cx - half * 0.95 + lean, yTop - 0.02, -yarnRadius * 0.2],
+          [cx - half * 0.1 + lean, yTop + 0.03, -yarnRadius * 1.35],
+          [cx + half * 1.05 + lean, yTop, -yarnRadius * 0.15]
+        ], yarnRadius * 0.95, mat, 16);
+      }
+    }
+  }
+
+  const width = n * pitch;
+  const totalH = (rows - 1) * gap + h;
+  mainModel.position.set(0, -totalH / 2, 0);
+  const fit = Math.min(1.15, 4.6 / Math.max(width, totalH));
+  mainModel.scale.setScalar(fit);
+
+  main.camera.position.set(width * 0.18, Math.max(2.3, totalH * 0.8 + 1.3), Math.max(5.2, width * 0.85));
+  main.controls.target.set(0, 0, 0);
+  main.controls.update();
+
+  $('#totalStitches').textContent = n * rows;
+  $('#sequence').textContent = Array(rows).fill(n).join(', ');
+  const widthCm = mode === 'medidas' ? (+$('#diameter').value \vert{}\vert{} 18) : n / (+$('#gauge').value || 18) * 10;
+  $('#estimatedWidth').textContent = widthCm.toFixed(1).replace('.', ',') + ' cm';
+  $('#formulaResult').textContent = `T = ${n} × ${rows} = ${n * rows}`;
+}
+
+$('#buildBtn').onclick = buildMain;
+$('#stitches').oninput = e => $('#stitchesOut').textContent = e.target.value;
+$('#rows').oninput = e => $('#rowsOut').textContent = e.target.value;
+
+document.querySelectorAll('.segment').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('.segment').forEach(x => x.classList.toggle('active', x === b));
+  $('#freeFields').hidden = mode !== 'livre';
+  $('#measureFields').hidden = mode !== 'medidas';
+  buildMain();
+});
+
+$('#resetView').onclick = () => {
+  main.camera.position.set(0.8, 3.2, 6.2);
+  main.controls.target.set(0, 0, 0);
+  main.controls.update();
+};
+
+$('#topView').onclick = () => {
+  main.camera.position.set(0, 7.2, 2.8);
+  main.controls.target.set(0, 0, 0);
+  main.controls.update();
+};
+
+// =========================================================
+// 2. QUADRADO DA VOVÓ (GRANNY SQUARE) 3D + GRÁFICO SVG
+// =========================================================
+const sq = sceneFor($('#square3d'), '#e6e5dc');
+let sqModel = null;
+
+function params() {
+  return {
+    rounds: Math.max(1, Math.min(8, +$('#sqRounds').value || 4)),
+    cluster: Math.max(2, Math.min(5, +$('#sqCluster').value || 3)),
+    chain: Math.max(1, Math.min(4, +$('#sqChain').value || 2))
+  };
+}
+
+// Desenha um grupo realista de "cluster" pontos altos saindo de um mesmo espaço
+function addGrannyCluster(parent, center, dirAlong, dirOut, clusterCount, r, mat) {
+  const fanWidth = 0.24;
+  const height = 0.26;
+  const cx = center[0], cy = center[1], cz = center[2];
+
+  for (let s = 0; s < clusterCount; s++) {
+    const t = clusterCount === 1 ? 0 : (s / (clusterCount - 1) - 0.5);
+    // Base junta dentro do espaço da carreira anterior; topo aberto em leque
+    const baseOffset = t * fanWidth * 0.35;
+    const topOffset = t * fanWidth;
+
+    const bx = cx + dirAlong[0] * baseOffset;
+    const bz = cz + dirAlong[1] * baseOffset;
+
+    const tx = cx + dirAlong[0] * topOffset + dirOut[0] * height;
+    const tz = cz + dirAlong[1] * topOffset + dirOut[1] * height;
+
+    // Poste do ponto alto com relevo vertical
+    tube(parent, [
+      [bx, cy - 0.02, bz],
+      [(bx + tx) * 0.5, cy + 0.06, (bz + tz) * 0.5],
+      [tx, cy + 0.02, tz]
+    ], r, mat, 16);
+
+    // Laçada envolvente no meio do ponto alto
+    const mx = (bx + tx) * 0.5, mz = (bz + tz) * 0.5;
+    tube(parent, [
+      [mx - dirAlong[0] * 0.035, cy + 0.02, mz - dirAlong[1] * 0.035],
+      [mx, cy + 0.085, mz],
+      [mx + dirAlong[0] * 0.035, cy + 0.02, mz + dirAlong[1] * 0.035]
+    ], r * 0.85, mat, 10);
+
+    // Correntinha de topo ("V")
+    const step = fanWidth / Math.max(1, clusterCount);
+    tube(parent, [
+      [tx - dirAlong[0] * step * 0.55, cy + 0.025, tz - dirAlong[1] * step * 0.55],
+      [tx + dirOut[0] * 0.03, cy + 0.045, tz + dirOut[1] * 0.03],
+      [tx + dirAlong[0] * step * 0.55, cy + 0.025, tz + dirAlong[1] * step * 0.55]
+    ], r * 0.9, mat, 12);
+  }
+}
+
+// Desenha arco de correntinhas (nos cantos e entre blocos)
+function addChainArc(parent, pStart, pMid, pEnd, count, r, mat) {
+  for (let i = 0; i < count; i++) {
+    const t0 = i / count;
+    const t1 = (i + 1) / count;
+    const lerp = (a, b, c, t) => [
+      (1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * b[0] + t * t * c[0],
+      (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * b[1] + t * t * c[1],
+      (1 - t) * (1 - t) * a[2] + 2 * (1 - t) * t * b[2] + t * t * c[2]
+    ];
+    const a = lerp(pStart, pMid, pEnd, t0);
+    const b = lerp(pStart, pMid, pEnd, (t0 + t1) * 0.5);
+    const c = lerp(pStart, pMid, pEnd, t1);
+
+    tube(parent, [
+      a,
+      [b[0], b[1] + 0.035, b[2]],
+      c
+    ], r * 0.88, mat, 12);
+  }
+}
+
+function buildSquare() {
+  const q = params();
+  disposeGroup(sq.scene, sqModel);
+  sqModel = new THREE.Group();
+  sq.scene.add(sqModel);
+
+  const r = 0.032;
+  const mat = createYarnMaterial($('#sqColor').value, 4);
+  const ringStep = 0.34;
+
+  // Anel central de 4 correntinhas fechadas
+  const ringPts = [];
+  for (let j = 0; j <= 32; j++) {
+    const a = (j / 32) * Math.PI * 2;
+    ringPts.push([Math.cos(a) * 0.14, 0, Math.sin(a) * 0.14]);
+  }
+  tube(sqModel, ringPts, r, mat, 32);
+
+  // Carreira 1: 4 grupos saindo do anel central + 4 cantos de correntinhas
+  const sides = [
+    {along: [1, 0],  out: [0, -1]}, // Norte (-Z)
+    {along: [0, 1],  out: [1, 0]},  // Leste (+X)
+    {along: [-1, 0], out: [0, 1]},  // Sul (+Z)
+    {along: [0, -1], out: [-1, 0]}  // Oeste (-X)
+  ];
+
+  for (let rd = 1; rd <= q.rounds; rd++) {
+    const baseDist = (rd - 1) * ringStep + 0.14;
+    const outerDist = baseDist + 0.26;
+    const yLevel = (rd - 1) * 0.012; // leve relevo entre carreiras
+
+    for (let s = 0; s < 4; s++) {
+      const {along, out} = sides[s];
+
+      if (rd === 1) {
+        // Na 1ª carreira, 1 grupo por lado saindo direto do anel central
+        const center = [out[0] * baseDist, yLevel, out[1] * baseDist];
+        addGrannyCluster(sqModel, center, along, out, q.cluster, r, mat);
+      } else {
+        // Cantos: 2 blocos formando o leque do canto
+        const cornerA = [
+          out[0] * baseDist - along[0] * (baseDist - 0.12),
+          yLevel,
+          out[1] * baseDist - along[1] * (baseDist - 0.12)
+        ];
+        const cornerB = [
+          out[0] * baseDist + along[0] * (baseDist - 0.12),
+          yLevel,
+          out[1] * baseDist + along[1] * (baseDist - 0.12)
+        ];
+
+        // Leque esquerdo do canto (inclinado para o canto)
+        const diagLeft = [
+          (out[0] - along[0]) * 0.707,
+          (out[1] - along[1]) * 0.707
+        ];
+        const alongLeft = [-diagLeft[1], diagLeft[0]];
+        addGrannyCluster(sqModel, cornerA, alongLeft, diagLeft, q.cluster, r, mat);
+
+        // Leque direito do canto
+        const diagRight = [
+          (out[0] + along[0]) * 0.707,
+          (out[1] + along[1]) * 0.707
+        ];
+        const alongRight = [-diagRight[1], diagRight[0]];
+        addGrannyCluster(sqModel, cornerB, alongRight, diagRight, q.cluster, r, mat);
+
+        // Blocos laterais intermediários nos espaços entre cantos (rd >= 3)
+        const midCount = rd - 2;
+        for (let m = 0; m < midCount; m++) {
+          const frac = (m + 1) / (midCount + 1) * 2 - 1; // -1..1
+          const span = baseDist - 0.24;
+          const pos = [
+            out[0] * baseDist + along[0] * (frac * span),
+            yLevel,
+            out[1] * baseDist + along[1] * (frac * span)
+          ];
+          addGrannyCluster(sqModel, pos, along, out, q.cluster, r, mat);
+        }
+      }
+
+      // Arco de correntinhas conectando um lado ao próximo canto
+      const c1 = [
+        out[0] * outerDist + along[0] * (outerDist - 0.18),
+        yLevel + 0.02,
+        out[1] * outerDist + along[1] * (outerDist - 0.18)
+      ];
+      const nextOut = sides[(s + 1) % 4].out;
+      const nextAlong = sides[(s + 1) % 4].along;
+      const cMid = [
+        (out[0] + nextOut[0]) * (outerDist + 0.06),
+        yLevel + 0.045,
+        (out[1] + nextOut[1]) * (outerDist + 0.06)
+      ];
+      const c2 = [
+        nextOut[0] * outerDist - nextAlong[0] * (outerDist - 0.18),
+        yLevel + 0.02,
+        nextOut[1] * outerDist - nextAlong[1] * (outerDist - 0.18)
+      ];
+      addChainArc(sqModel, c1, cMid, c2, q.chain, r, mat);
+    }
+  }
+
+  const totalRadius = q.rounds * ringStep + 0.5;
+  sq.camera.position.set(0, Math.max(2.6, totalRadius * 1.5
